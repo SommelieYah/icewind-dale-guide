@@ -20,7 +20,7 @@ h2{font-size:clamp(28px,4.5vw,42px)}h3{font-size:21px}
 p{margin:0 0 .8em;max-width:68ch}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1140px;margin:0 auto}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .mut{color:var(--mut)}.sm{font-size:14px}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
@@ -56,7 +56,7 @@ nav a[aria-current=page]{background:#fff;color:#14435f}
 nav a{display:flex;align-items:center;gap:6px}
 nav .ic{width:22px;height:22px;display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav .sh{display:none}
-.fab{position:fixed;right:14px;bottom:18px;z-index:6;width:50px;height:50px;border-radius:50%;border:0;background:var(--acc);color:var(--on);font:700 15px Cinzel,serif;box-shadow:0 4px 14px #0005;cursor:pointer}
+.fab{position:fixed;right:14px;bottom:18px;z-index:6;width:50px;height:50px;border-radius:50%;border:0;background:var(--acc);color:var(--on);font:700 16px "Source Sans 3",sans-serif;box-shadow:0 4px 14px #0005;cursor:pointer}
 .fabp{position:fixed;right:16px;bottom:90px;z-index:6;width:min(340px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 8px 30px #0006}
 .fabp .die{width:52px;height:52px;font-size:15px}
 .fabp .btn{min-height:40px;padding:6px 10px;font-size:14px}
@@ -205,9 +205,10 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mut)}
 <style>
 .ctrl{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:14px 0 18px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .ctrl label{font-weight:700;font-size:15px}.ctrl select{margin-top:4px}
-.sum{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));margin-bottom:14px}
+.sum{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
 .sum div{background:var(--ice);color:#fff;border-radius:10px;padding:10px 12px}
-.sum b{display:block;font-family:Cinzel,serif;font-size:24px;line-height:1.2}
+.sum b{display:block;font:700 26px/1.2 "Source Sans 3",sans-serif}
+.tip,.onsheet{max-width:none}
 .sp h4{font:700 18px "Source Sans 3",sans-serif;margin:22px 0 8px}
 .spl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .spl .card b{display:block;font-size:17px;margin-bottom:2px}
@@ -264,7 +265,7 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mut)}
 .xm h3{font:700 19px "Source Sans 3",sans-serif;margin:0 0 4px}.xm .ctrl{margin:12px 0 0;background:var(--card)}
 .onsheet{display:block;margin-top:8px;font-size:14px;color:var(--mut)}.onsheet b{color:var(--ink)}
 .smap{display:grid;gap:6px;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:"name name name rest rest" "abil abil abil prof hp" "save skill init init init" "sense skill tabs tabs tabs" "profs skill tabs tabs tabs";margin:8px 0 10px}
-.smap button{font:600 14px "Source Sans 3",sans-serif;min-height:56px;padding:8px;border-radius:8px;border:2px solid var(--ice);background:var(--card);color:var(--ink);cursor:pointer;text-align:center}
+.smap button{font:600 14px "Source Sans 3",sans-serif;min-height:56px;padding:8px;border-radius:8px;border:2px solid light-dark(var(--ice),#4a7a99);background:var(--card);color:var(--ink);cursor:pointer;text-align:center}
 .smap button[aria-pressed=true]{background:var(--ice);color:#fff}
 @media(max-width:600px){.smap{grid-template-columns:1fr 1fr;grid-template-areas:"name rest" "abil abil" "prof hp" "save skill" "sense profs" "init init" "tabs tabs"}}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 24px}.toc .btn{min-height:40px;padding:6px 12px;font-size:15px}
@@ -291,7 +292,7 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mut)}
 .coach{border:2px solid var(--ice);margin-bottom:14px}
 .coach ol{padding-left:22px;margin:12px 0 0;max-width:72ch}.coach li{margin-bottom:10px}.coach li .btn{margin:4px 0}
 .heads{margin-bottom:14px}
-.tu{margin-bottom:6px;padding:10px 14px}.tu.used{opacity:.55}.tu.used b{text-decoration:line-through}
+.tu{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;margin-bottom:6px;padding:10px 14px}.tu.used{opacity:.55}.tu.used b{text-decoration:line-through}
 .tip{border-left:4px solid var(--acc);padding:6px 12px;margin:8px 0;background:var(--bg);border-radius:6px}
 ul{padding-left:20px;margin:0 0 .8em}
 .ddb{border:2px solid var(--acc);margin-bottom:14px}.ddb summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
@@ -502,7 +503,7 @@ function renderLevel(){const c=SEL.lc||'Rogue',l=+(SEL.ll||2),D=LVD[c],k=SEL.lk=
  if(X.mi)cho.push(`Optional: swap one of your Magic Initiate (${X.mi}) spells for another from the ${X.mi.toLowerCase()} list.`);
  if(LIN[X.sp]&&!X.lin)cho.push(`Choose your ${X.sp==='Tiefling'?'legacy':'lineage'} in the dropdown above to see any new ${X.sp.toLowerCase()} spells.`);
  const R=D.sub.find(x=>x[2]),mart=MARTIAL.includes(c);
- let h=`<div class="sum"><div><span class="sm">Hit points gained</span><b>${hp}</b>${k==null?`<span class="sm">plus your Constitution modifier</span>`:''}${dw?`<span class="sm"> (includes +1 for being a dwarf)</span>`:''}</div><div><span class="sm">Or roll</span><b>1d${hd}${k==null?'':sg(k)}${dw?' +1':''}</b>${k==null?`<span class="sm">plus your Constitution modifier</span>`:''}</div></div>
+ let h=`<div class="sum"><div><span class="sm">Hit points gained</span><b>${hp}</b>${k==null?`<span class="sm">plus your Constitution modifier</span>`:''}${dw?`<span class="sm"> (includes +1 for being a dwarf)</span>`:''}</div><div><span class="sm">Or roll</span><b>1d${hd}${k==null?(dw?' + 1':''):sg(k+dw)}</b>${k==null?`<span class="sm">plus your Constitution modifier</span>`:''}</div></div>
 <p class="onsheet" style="margin:-4px 0 14px">On your sheet: the new total shows in the <b>Hit Points</b> box at the top right, under <b>Max</b>.</p><div class="grid"><div class="card"><h3 style="font:700 19px 'Source Sans 3',sans-serif">New at level ${l}</h3><ul>${nf.map(x=>`<li>${x}</li>`).join('')}</ul><span class="onsheet">On your sheet: each one is explained in the <b>Features &amp; Traits</b> tab. Ones you use in a fight also appear in the <b>Actions</b> tab.</span></div>
 <div class="card"><h3 style="font:700 19px 'Source Sans 3',sans-serif">Choices to make</h3>${cho.length?`<ul>${cho.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p style="margin:0">Nothing to choose this time. D&amp;D Beyond adds it all for you.</p>`}${cho.length?`<span class="onsheet">On D&amp;D Beyond: tap <b>Manage</b> next to your name, open the <b>Class</b> step, and find the dropdown under each feature. Spells are chosen in the <b>Spells</b> tab.</span>`:''}</div></div>`;
  if(l===4)h+=`<h3 style="margin-top:24px">Our feat suggestion</h3><div class="card"><p><b>Ability Score Improvement</b> is the safe choice: +2 to ${MAIN[c]}, your main ability. If that score is odd, put +1 there and +1 in Constitution instead.</p><p style="margin:0">Other good feats: ${mart?`<b>Great Weapon Master</b> (heavy weapons) or <b>Sharpshooter</b> (bows and crossbows) for more damage; <b>Tough</b> for 2 extra hit points per level; <b>Alert</b> to act first.`:`<b>War Caster</b> to keep concentration and cast with your hands full; <b>Resilient</b> (Constitution) for better concentration saves; <b>Alert</b> or <b>Lucky</b>.`}</p></div>`;
