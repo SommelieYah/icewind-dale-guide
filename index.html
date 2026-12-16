@@ -174,13 +174,18 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mut)}
 <dl class="gl" id="gloss"></dl>
 </div></div>
 
+<div class="band" style="background:var(--card)"><div class="wrap">
+<h2>Reading your D&amp;D Beyond sheet</h2>
+<p>Your character sheet is packed with shorthand. Here's what the confusing bits mean. They're also in the quick reference, under "Reading your sheet".</p>
+<div class="grid" id="decode"></div>
+</div></div>
+
 <div class="band" style="background:var(--ice);color:#fff"><div class="wrap">
 <h2>Before your first session</h2>
 <div class="grid" style="color:var(--ink)">
 <div class="card"><h3>Bring</h3>A phone, tablet or laptop signed in to D&amp;D Beyond with your character open, something to take notes with, dice (or tap the red d20 button on any page), and something to snack on.</div>
 <div class="card"><h3>Session zero</h3>Many groups start with a chat about tone and limits. Rime of the Frostmaiden is known for a bleak, chilling mood with moments of horror, so say if there's anything you don't want in the game. Good tables honour that.</div>
 <div class="card"><h3>Share the spotlight</h3>Give everyone a turn to act. Ask other players what their heroes are doing. It makes the story better for all.</div>
-<div class="card"><h3>Your DM is new too</h3>They'll look rules up and make calls on the spot. That's fine. Keep the game moving and check rules afterwards.</div>
 <div class="card"><h3>Your sheet lives on D&amp;D Beyond</h3>Your DM runs the campaign on D&amp;D Beyond. During play, update your hit points, spell slots and conditions on your sheet there. It's the official record your DM sees.</div>
 <div class="card"><h3>Keep this page open too</h3>The At the table tab coaches you through each moment, explains rolls, and reminds you of things you might forget.</div>
 </div>
@@ -199,7 +204,7 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mut)}
 <div class="band"><div class="wrap">
 <h2>Quick reference</h2>
 <p>The rules you'll look up most during play, from the 2024 rules (5.5e), in plain words. Search or tap a group.</p>
-<div class="refbar"><input id="rq" type="search" placeholder="Search, e.g. prone, dash, stealth" aria-label="Search the rules"><div class="row" id="rchips"></div></div>
+<div class="refbar"><input id="rq" type="search" placeholder="Search, for example: prone, dash, stealth" aria-label="Search the rules"><div class="row" id="rchips"></div></div>
 <div class="rgrid" id="rlist"></div>
 </div></div>
 </section>
@@ -277,10 +282,10 @@ $('#dset').innerHTML=DICE.map(([n])=>`<button class="die" data-d="${n}">d${n}</b
 $('#dset').addEventListener('click',e=>{const b=e.target.closest('.die');if(!b)return;$$('.die').forEach(x=>x.classList.remove('on'));b.classList.add('on');const n=+b.dataset.d,v=r(n),d=DICE.find(x=>x[0]===n);
  $('#dout').innerHTML=`<span class="big">${v}</span> &nbsp;on a d${n}. ${d[1]}${n===20&&v===20?' <b>A natural 20!</b> On an attack, that\'s a critical hit.':''}${n===20&&v===1?' <b>A natural 1.</b> On an attack, that\'s an automatic miss.':''}`});
 $$('[data-cl]').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.cl,a=r(20),c=r(20);const k=m==='n'?a:m==='a'?Math.max(a,c):Math.min(a,c);const t=k+5;
- $('#clout').innerHTML=`${m==='n'?`You rolled <b>${a}</b>.`:`You rolled <b>${a}</b> and <b>${c}</b> and keep the ${m==='a'?'higher':'lower'}: <b>${k}</b>.`} ${k} + 5 = <span class="big">${t}</span> vs DC 15. ${t>=15?'<b style="color:var(--ok)">Success!</b> You haul yourself over the frozen lip of the ridge.':'<b style="color:var(--acc)">Failure.</b> Your boot slips on the ice. The DM decides what happens next, maybe a slide back down or a scraped hand.'}`}));
+ $('#clout').innerHTML=`${m==='n'?`You rolled <b>${a}</b>.`:`You rolled <b>${a}</b> and <b>${c}</b> and keep the ${m==='a'?'higher':'lower'}: <b>${k}</b>.`} ${k} + 5 = <span class="big">${t}</span> against DC 15. ${t>=15?'<b style="color:var(--ok)">Success!</b> You haul yourself over the frozen lip of the ridge.':'<b style="color:var(--acc)">Failure.</b> Your boot slips on the ice. The DM decides what happens next, maybe a slide back down or a scraped hand.'}`}));
 const sl=$('#slide');sl.addEventListener('input',()=>{$('#slv').textContent=sl.value;$('#slm').textContent=sg(md(+sl.value))});
 const ABX=[['STR','Strength','Muscle. Lifting, climbing, swinging heavy weapons.','Dragging a sled through deep snow.'],['DEX','Dexterity','Agility. Sneaking, dodging, bows and light blades.','Crossing a thin sheet of ice without falling.'],['CON','Constitution','Toughness. Your hit points and staying power.','Enduring a night in a howling blizzard.'],['INT','Intelligence','Knowledge and reasoning. Wizards use it for magic.','Recalling the legend behind a frozen ruin.'],['WIS','Wisdom','Awareness and instinct. Spotting things, reading people.','Noticing wolf tracks half-covered by snow.'],['CHA','Charisma','Force of personality. Persuading, lying, performing.','Talking a stubborn Easthaven fisher into helping.']];
-$('#abl').innerHTML=ABX.map(a=>`<div><b>${a[1]}</b> <span class="mut sm">${a[0]}</span><br>${a[2]}<br><span class="sm mut">In Icewind Dale: ${a[3]}</span></div>`).join('');
+$('#abl').innerHTML=ABX.map(a=>`<div><b>${a[1]}</b> <span class="mut sm">(${a[0]})</span><br>${a[2]}<br><span class="sm mut">In Icewind Dale: ${a[3]}</span></div>`).join('');
 const GL=[['Dungeon Master (DM)','Runs the game: describes the world, plays the monsters and townsfolk, and makes rules calls.'],['Player character (PC)','A hero run by a player. Everyone else in the world is a non-player character (NPC), voiced by the DM.'],['Modifier','The number added to a d20 roll. It comes from an ability score, plus your proficiency bonus if you\'re trained.'],['Difficulty Class (DC)','The target number for a check or save. 10 is easy, 15 medium, 20 hard.'],['Armor Class (AC)','How hard you are to hit. An attack must meet or beat it.'],['Hit Points (HP)','How much punishment you can take. At 0 you fall unconscious and start making death saving throws.'],['Initiative','A Dexterity roll at the start of combat that sets the turn order.'],['Critical hit','A natural 20 on an attack: roll the damage dice twice.'],['Cantrip','A simple spell a caster can use as often as they like.'],['Spell slot','Fuel for bigger spells. Used up when you cast and refilled on a rest.'],['Concentration','Some spells last while you focus. Cast another such spell, or get hurt and fail a Constitution save, and it ends.'],['Short and long rest','An hour\'s breather to spend Hit Point Dice and heal, or a full night that restores you.'],['Heroic Inspiration','A reward that lets you reroll any one die. The DM gives it for great play, and humans get it after each long rest.'],['Origin feat','A special talent from your background, such as Alert or Tough.'],['Session and campaign','A session is one night of play. A campaign is the whole story across many sessions.'],['Party','Your group of adventurers.']];
 $('#gloss').innerHTML=GL.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('');
 
@@ -336,6 +341,10 @@ function renderRef(){const q=$('#rq').value.trim().toLowerCase();
  $('#rlist').innerHTML=L.length?L.map(x=>`<div class="card"><span class="tag">${x[0]}</span><h3>${x[1]}</h3><div>${x[2]}</div></div>`).join(''):'<p class="mut">Nothing matches. Try another word, or ask your DM.</p>'}
 $('#rq').addEventListener('input',renderRef);
 $('#rchips').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(b){RF=b.dataset.rg;renderRef()}});
+
+const DEC=[['+5','A modifier. Add it to your d20 (twenty-sided die) roll. "+5 to hit" means roll a d20 and add 5.'],['1d8+3','Roll one eight-sided die and add 3. "2d6" means roll two six-sided dice and add them together.'],['DC 13','Difficulty Class: the number a roll must meet or beat. Your spell save DC is the number enemies must beat to resist your spells.'],['Passive Perception 15','What you notice without rolling. The Dungeon Master compares it to anything hidden.'],['1A · 1BA · 1R','Using it takes 1 action, 1 bonus action, or 1 reaction.'],['V, S, M','What a spell needs: Verbal (you speak), Somatic (you gesture), Material (an item, or a spellcasting focus).'],['D: 1m · 10m · 24h','Duration: how long it lasts. m means minutes and h means hours.'],['Concentration','The spell lasts while you focus. It ends if you cast another concentration spell, or if you get hurt and fail a Constitution saving throw.'],['1/LR · 1 Use (0/2)','How often you can use it. 1/LR means once per long rest. (0/2) means you have used 0 of your 2 uses.'],['Range 80/320','Normal range and long range, in feet. Beyond the first number you have disadvantage, and you can\'t shoot past the second.'],['Finesse, Light, Vex, Nick','Weapon properties. Finesse: use Strength or Dexterity. Light: good for fighting with a weapon in each hand. Vex and Nick are Weapon Mastery effects: tap the weapon on D&D Beyond to read them.'],['Milestone','Your Dungeon Master levels everyone up at big story moments, instead of counting experience points.'],['CP, SP, EP, GP, PP','Coins: copper, silver, electrum, gold and platinum pieces. 10 copper make 1 silver, and 10 silver make 1 gold.'],['Hit Dice 1d8','Not your hit points. These are dice you can spend during a short rest to heal.'],['Saving Throw Modifiers','Special cases for your saving throws. "Advantage on INT" means you roll two d20s and keep the higher when making an Intelligence saving throw.'],['● and double marks','A filled mark next to a skill or save means you are trained in it, so your proficiency bonus is added. A double mark means Expertise: it is added twice.'],['Encumbered, Push/Drag/Lift','Carrying limits. Many tables don\'t track weight closely, so ask your Dungeon Master.'],['Attuned magic items','Some magic items only work after you bond with them during a short rest. You can be attuned to 3 items at once.'],['Race or species','The same thing. Older books, and some D&D Beyond pages, still say "race". The 2024 rules call it species.'],['Save, check, test','"Save" means saving throw. "Check" means ability check. A "d20 test" is any d20 roll: an attack, a check or a save.']];
+$('#decode').innerHTML=DEC.map(([k,d])=>`<div class="card"><h3 style="font-family:'Source Sans 3',sans-serif;font-size:19px">${esc(k)}</h3>${esc(d)}</div>`).join('');
+DEC.forEach(([k,d])=>REF.push(['Reading your sheet',k,d]));RG.splice(0,RG.length,...['All',...new Set(REF.map(x=>x[0]))]);
 
 /* ---------- AT THE TABLE ---------- */
 const hero=()=>null;
@@ -445,6 +454,22 @@ const COLD=[['Extreme cold','At 0°F or below, anyone exposed makes a DC 10 Cons
 COLD.forEach(([n,r,d])=>REF.push(['Cold and ice',n,`${r} ${d}`]));REF.push(['Cold and ice','Difficult terrain','Every foot you move costs 2 feet. Snow, ice, rubble and thick brush often count.']);
 RG.splice(0,RG.length,...['All',...new Set(REF.map(x=>x[0]))]);
 SIT.splice(6,0,['cold','Travelling in the cold',H=>[`Check that you have cold-weather gear. Without it, the DM may ask for a Constitution save every hour.`,`If you fail, you gain a level of Exhaustion: −2 to every d20 roll per level. Mark it on D&amp;D Beyond under Conditions.`,`The DM may ask someone for a Wisdom (Survival) check to find the way${H?`. Yours: ${RBG('Survival',best(H,['Survival'])[1],'c')}`:'.'}`,`Stay together, watch for thin ice, and keep a light source handy.`,`Rest when you can. A long rest removes one level of Exhaustion.`]]);
+
+/* ---------- spell out abbreviations ---------- */
+{const ACR=[["DM's","Dungeon Master's"],['DMs','Dungeon Masters'],['DM','Dungeon Master'],['NPCs','non-player characters'],['NPC','non-player character'],['PCs','player characters'],['PC','player character'],['DC','Difficulty Class'],['AC','Armor Class'],['HP','hit points'],['XP','experience points'],['D&D','Dungeons & Dragons'],['PHB',"Player's Handbook"],['gp','gold pieces'],['ft','feet'],['STR','Strength'],['DEX','Dexterity'],['CON','Constitution'],['INT','Intelligence'],['WIS','Wisdom'],['CHA','Charisma']];
+ const MAP=new Map(ACR),RX=new RegExp(`(^|[^A-Za-z&'])(${ACR.map(a=>a[0]).join('|')})(?![A-Za-z'&])`,'g');
+ const SKIP='script,style,svg,textarea,select,option,input,nav,code,.qt,.term';
+ const BLK='p,li,dd,dt,.card,.tip,.ir,.log>div,#toast,#tipbox,.out,h1,h2,h3,summary,label,.teach,blockquote,.stat>div,.bst,.hrow,footer';
+ const done=new WeakMap();
+ function fix(t){const el=t.parentElement;if(!el||el.closest(SKIP))return;const v=t.nodeValue;if(!v||!RX.test(v))return;RX.lastIndex=0;
+  const b=el.closest(BLK)||el;let set=done.get(b);if(!set){set=new Set();done.set(b,set)}const bt=b.textContent.toLowerCase();
+  const nv=v.replace(RX,(m,pre,a,off)=>{const full=MAP.get(a);if(set.has(a))return m;set.add(a);
+   if(a==='D&D'&&/^ Beyond/.test(v.slice(off+m.length)))return m;
+   if(bt.includes(full.toLowerCase())||v.slice(off+m.length).startsWith(' ('))return m;return`${pre}${a} (${full})`});
+  if(nv!==v)t.nodeValue=nv}
+ function run(root){if(root.nodeType===3){fix(root);return}if(root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const all=[];while(n=w.nextNode())all.push(n);all.forEach(fix)}
+ run(document.body);
+ new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(run)})).observe(document.body,{childList:true,subtree:true,characterData:true});}
 
 /* ---------- boot ---------- */
 function start(d){if(d&&d.G){G=Object.assign(blankG(),d.G);G.n=Object.assign(blankG().n,d.G.n||{})}route();renderRef()}
