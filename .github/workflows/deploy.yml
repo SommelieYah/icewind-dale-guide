@@ -1,0 +1,22 @@
+name: Deploy to Cloudflare
+
+# Runs on every push to main, and from the Actions tab ("Run workflow").
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  trigger-deploy-hook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the Cloudflare deploy hook
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::Add the CLOUDFLARE_DEPLOY_HOOK secret in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          curl -fsS -X POST "$HOOK" -o /dev/null
+          echo "Deploy hook called. Check the Deployments tab in Cloudflare."
