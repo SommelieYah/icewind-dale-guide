@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icewind Dale starter guide</title>
+<meta name="claude:search" content="An interactive beginner's guide to Dungeons and Dragons (2024 rules) themed around the frozen Icewind Dale. New players learn the basics, build a level 1 character with a guided quiz, practise with a dice roller, a solo mini adventure, a combat tutorial and roleplay prompts, look up rules in a searchable quick reference, and use an at-the-table companion with a situation coach, reminders, a hit point tracker and one-tap rolls. Snowy illustrated design in glacier blue with a hearth-red accent and a phone-friendly bottom tab bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a141b);--ink:light-dark(#10202b,#e6eff5);--mut:light-dark(#4a5e6b,#9fb4c2);--ice:light-dark(#14435f,#0d2b3f);--card:light-dark(#eef5f9,#12222e);--line:light-dark(#cbdbe5,#24394a);--acc:light-dark(#c2362b,#ff7466);--ok:light-dark(#1d6b45,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(28px,4.5vw,42px)}h3{font-size:21px}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.on{outline:3px solid var(--acc);outline-offset:-3px}
+select,input,textarea{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--ice);color:#fff}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;background:var(--ice);color:#fff;overflow:hidden}
+header svg{display:block;width:100%;height:clamp(260px,46vh,420px)}
+.hero{position:absolute;inset:auto 0 0 0;padding:0 max(5vw,16px) clamp(18px,3vw,34px)}
+.hero h1{font-size:clamp(32px,6vw,54px);margin:0 0 .2em;text-shadow:0 2px 12px #0008}
+.hero p{margin:0;font-size:clamp(16px,2vw,19px);text-shadow:0 1px 8px #000a;max-width:46ch}
+nav{position:sticky;top:0;z-index:5;background:var(--ice);border-top:1px solid #ffffff22}
+nav .scroll{display:flex;gap:4px;padding:6px max(5vw,10px)}
+nav a{flex:none;color:#d8e8f2;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:9px;min-height:44px}
+nav a[aria-current=page]{background:#fff;color:#14435f}
+nav a{display:flex;align-items:center;gap:6px}
+nav .ic{width:22px;height:22px;display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav .sh{display:none}
+.fab{position:fixed;right:16px;bottom:20px;z-index:6;width:60px;height:60px;border-radius:50%;border:0;background:var(--acc);color:#fff;font:700 18px Cinzel,serif;box-shadow:0 4px 14px #0005;cursor:pointer}
+.fabp{position:fixed;right:16px;bottom:90px;z-index:6;width:min(340px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 8px 30px #0006}
+.fabp .die{width:52px;height:52px;font-size:15px}
+.fabp .btn{min-height:40px;padding:6px 10px;font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:7;background:var(--ice);color:#fff;padding:10px 16px;border-radius:12px;width:max-content;max-width:min(520px,calc(100vw - 120px));box-shadow:0 6px 24px #0006;transition:opacity .25s,transform .25s;font-size:15px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast .big{color:#fff}
+@media (max-width:759px){
+html{scroll-padding-top:12px}
+header svg{height:clamp(200px,34vh,320px)}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid #ffffff33;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px #0004}
+nav .scroll{padding:4px;gap:2px}
+nav a{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;font-size:12px;min-height:58px;text-align:center}
+nav .ic{display:block}nav .lg{display:none}nav .sh{display:inline}
+.fab{bottom:calc(82px + env(safe-area-inset-bottom))}
+.fabp{bottom:calc(152px + env(safe-area-inset-bottom))}
+#toast{left:16px;transform:translateY(16px);bottom:calc(86px + env(safe-area-inset-bottom));max-width:calc(100vw - 108px)}
+#toast.show{transform:none}
+}
+</style>
+<header>
+<svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071a2b"/><stop offset="1" stop-color="#2b6f93"/></linearGradient>
+<linearGradient id="aur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fe0ff" stop-opacity="0"/><stop offset=".5" stop-color="#9fe8ff" stop-opacity=".55"/><stop offset="1" stop-color="#b9a7ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7d6e6"/><stop offset="1" stop-color="#e9f4fa"/></linearGradient>
+</defs>
+<rect width="1200" height="480" fill="url(#sky)"/>
+<path d="M0 120 C200 40 420 170 640 90 S1000 30 1200 110 L1200 150 C980 80 820 190 620 140 S220 90 0 170Z" fill="url(#aur)"/>
+<path d="M100 60 C350 10 600 120 900 50 L1200 70 L1200 85 C900 70 620 150 360 70 S120 90 0 100Z" fill="url(#aur)" opacity=".6"/>
+<g fill="#fff"><circle cx="90" cy="40" r="1.6"/><circle cx="300" cy="28" r="1.2"/><circle cx="520" cy="50" r="1.4"/><circle cx="760" cy="22" r="1.2"/><circle cx="980" cy="45" r="1.7"/><circle cx="1130" cy="20" r="1.2"/><circle cx="660" cy="150" r="1"/><circle cx="210" cy="140" r="1"/></g>
+<path d="M0 300 L120 210 L200 250 L330 160 L430 240 L520 190 L640 260 L760 170 L880 240 L990 180 L1100 230 L1200 200 L1200 330 L0 330Z" fill="#5d8fae"/>
+<path d="M330 160 L300 200 L330 195 L355 215 L380 200Z M760 170 L730 210 L765 205 L790 222 L812 205Z M990 180 L965 215 L995 210 L1020 226Z" fill="#e8f3f9"/>
+<path d="M0 330 L90 270 L190 300 L300 250 L420 310 L560 260 L700 315 L840 265 L980 310 L1100 275 L1200 300 L1200 360 L0 360Z" fill="#3f7192"/>
+<rect y="350" width="1200" height="130" fill="url(#lake)"/>
+<path d="M0 352 C300 345 900 360 1200 350 L1200 358 C900 368 300 354 0 362Z" fill="#fff" opacity=".7"/>
+<g fill="#183a50"><path d="M60 350 l22-50 22 50z"/><path d="M95 352 l16-38 16 38z"/><path d="M1080 350 l20-46 20 46z"/><path d="M1120 352 l15-34 15 34z"/><path d="M1150 350 l18-42 18 42z"/></g>
+<g>
+<path d="M760 352 v-30 l26-20 26 20 v30z" fill="#5b4334"/><path d="M752 324 l34-28 34 28" fill="none" stroke="#f4fbff" stroke-width="7" stroke-linecap="round"/><rect x="778" y="330" width="14" height="12" fill="#ffc768"/>
+<path d="M830 354 v-24 l22-16 22 16 v24z" fill="#6a4e3c"/><path d="M823 332 l29-22 29 22" fill="none" stroke="#f4fbff" stroke-width="6" stroke-linecap="round"/><rect x="846" y="336" width="11" height="10" fill="#ffc768"/>
+<path d="M890 352 v-36 l30-22 30 22 v36z" fill="#4e392c"/><path d="M882 318 l38-30 38 30" fill="none" stroke="#f4fbff" stroke-width="7" stroke-linecap="round"/><rect x="912" y="326" width="15" height="13" fill="#ffc768"/>
+<path d="M915 290 q6-14 0-26 q-6-10 2-20" fill="none" stroke="#ffffff66" stroke-width="5" stroke-linecap="round"/>
+<path d="M700 362 l60 0 -8 8 -46 0z" fill="#5b4334"/><line x1="730" y1="362" x2="730" y2="330" stroke="#5b4334" stroke-width="3"/>
+</g>
+<g fill="#fff" opacity=".85"><circle cx="150" cy="200" r="2.5"/><circle cx="420" cy="120" r="2"/><circle cx="610" cy="220" r="3"/><circle cx="880" cy="150" r="2"/><circle cx="1050" cy="260" r="2.5"/><circle cx="260" cy="330" r="2"/><circle cx="520" cy="400" r="2.5"/><circle cx="1000" cy="420" r="2"/></g>
+<rect width="1200" height="480" fill="url(#sky)" opacity=".15"/>
+</svg>
+<div class="hero">
+<h1>Icewind Dale starter guide</h1>
+<p>Your first steps into D&amp;D, from rolling a d20 to walking into Easthaven with a finished hero. Built on the 2024 rules.</p>
+</div>
+</header>
+<nav aria-label="Sections"><div class="scroll">
+<a href="#basics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM8 7h8"/></svg><span class="lg">1 · Learn the basics</span><span class="sh">Learn</span></a><a href="#build"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="lg">2 · Build a character</span><span class="sh">Build</span></a><a href="#practice"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><span class="lg">3 · Practise</span><span class="sh">Practise</span></a><a href="#reference"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><span class="lg">4 · Quick reference</span><span class="sh">Rules</span></a><a href="#play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg><span class="lg">5 · At the table</span><span class="sh">Table</span></a>
+</div></nav>
+
+<main>
+<!-- ============ BASICS ============ -->
+<style>
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:s}
+.loop div{background:var(--ice);color:#fff;border-radius:12px;padding:16px;position:relative}
+.loop b{display:block;font-family:Cinzel,serif;font-size:19px;margin-bottom:4px}
+.dice{display:flex;flex-wrap:wrap;gap:10px}
+.die{width:74px;height:74px;border-radius:14px;border:2px solid var(--ice);background:var(--bg);cursor:pointer;font-weight:700;display:grid;place-items:center;font-size:18px}
+.die.on{background:var(--ice);color:#fff}
+.out{font-size:15px;background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;margin-top:12px}
+.big{font-family:Cinzel,serif;font-size:44px;line-height:1;color:var(--acc)}
+.abl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.abl div{border-top:3px solid var(--ice);padding-top:8px}
+dl.gl{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+dl.gl div{padding:10px 0;border-bottom:1px solid var(--line)}
+dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mut)}
+@media(min-width:760px){dl.gl{grid-template-columns:1fr 1fr;column-gap:28px}}
+</style>
+<section id="basics" class="tab">
+<div class="band"><div class="wrap">
+<div id="path"></div>
+<h2>D&amp;D is a story you tell together</h2>
+<p>One person, the <b>Dungeon Master (DM)</b>, describes the world and plays everyone in it. Everyone else plays one hero each. Nobody wins. The aim is a good story, and dice decide what happens when the outcome is uncertain. You need no prior knowledge. Asking "how does this work?" at the table is normal.</p>
+<h3 style="margin-top:20px">Every moment of play follows this loop</h3>
+<div class="loop">
+<div><b>The DM describes</b>"Snow whips across the frozen lake. A fisher waves at you, shouting."</div>
+<div><b>You say what you do</b>"I run over and ask what's wrong." Speak plainly. "I" is fine.</div>
+<div><b>The DM decides</b>If it could easily go either way, the DM asks for a roll. Otherwise, it just happens.</div>
+<div><b>The story moves on</b>Success or failure, something changes. Then the loop starts again.</div>
+</div>
+</div></div>
+
+<div class="band" style="background:var(--card)"><div class="wrap">
+<h2>The dice</h2>
+<p>A set has seven dice. "d" means "die" and the number is how many sides it has, so "2d6" means "roll two six-sided dice and add them". Tap a die to roll it.</p>
+<div class="dice" id="dset"></div>
+<div class="out" id="dout">Tap a die above.</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>The d20 test: the most important rule</h2>
+<p>When you try something risky, roll a d20 and add your <b>modifier</b>. If the total meets or beats the target number, you succeed. There are three kinds:</p>
+<div class="grid">
+<div class="card"><h3>Ability check</h3>Trying a task: climbing, sneaking, persuading. The target is a <b>Difficulty Class (DC)</b> set by the DM.</div>
+<div class="card"><h3>Attack roll</h3>Hitting an enemy. The target is their <b>Armor Class (AC)</b>. Hit, then roll damage.</div>
+<div class="card"><h3>Saving throw</h3>Resisting something done to you: a trap, a spell, freezing wind. The target is a DC.</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Try it: climb an icy ridge</h3>
+<p>The DM says: "Make a Strength (Athletics) check, DC 15." Your hero has <b>+5</b> in Athletics.</p>
+<div class="row"><button class="btn p" data-cl="n">Roll</button><button class="btn" data-cl="a">Roll with advantage</button><button class="btn" data-cl="d">Roll with disadvantage</button></div>
+<div class="out" id="clout"><b>Advantage</b> means roll two d20s and keep the higher. <b>Disadvantage</b> means keep the lower. You get them from good or bad circumstances, like a rope to help, or a blizzard in your eyes.</div>
+</div>
+</div></div>
+
+<div class="band" style="background:var(--card)"><div class="wrap">
+<h2>Six abilities describe every hero</h2>
+<p>Each ability has a score, usually 8 to 16 for a new hero. The score gives you a <b>modifier</b>, the number you actually add to rolls. Drag the slider to see how one turns into the other.</p>
+<div class="row" style="max-width:520px;margin-bottom:18px"><label for="slide" class="sm" style="width:100%">Ability score</label><input type="range" id="slide" min="1" max="20" value="14" style="flex:1;padding:0"><span class="big" id="slv">14</span><span>→ modifier <b id="slm" style="font-size:24px;color:var(--acc)">+2</b></span></div>
+<div class="abl" id="abl"></div>
+<p class="sm mut" style="margin-top:14px">Your <b>proficiency bonus</b> (+2 at level 1) is added on top when your hero is trained in a skill, weapon or saving throw.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Words you'll hear at the table</h2>
+<dl class="gl" id="gloss"></dl>
+</div></div>
+
+<div class="band" style="background:var(--ice);color:#fff"><div class="wrap">
+<h2>Before your first session</h2>
+<div class="grid" style="color:var(--ink)">
+<div class="card"><h3>Bring</h3>Your character sheet, a pencil and eraser, dice (or tap the red d20 button on any page), and something to snack on.</div>
+<div class="card"><h3>Session zero</h3>Many groups start with a chat about tone and limits. Say if there's anything you don't want in the game. Good tables honour that.</div>
+<div class="card"><h3>Share the spotlight</h3>Give everyone a turn to act. Ask other players what their heroes are doing. It makes the story better for all.</div>
+<div class="card"><h3>Your DM is new too</h3>They'll look rules up and make calls on the spot. That's fine. Keep the game moving and check rules afterwards.</div>
+<div class="card"><h3>Keep this page open</h3>The At the table tab tracks your hit points, rolls any skill with one tap, and holds your session notes.</div>
+</div>
+<p style="margin-top:20px"><a class="btn p" href="#build" style="display:inline-flex;align-items:center;text-decoration:none">Next: build your character</a></p>
+</div></div>
+</section>
+
+<!-- ============ BUILD ============ -->
+<style>
+.steps{display:flex;gap:6px;padding-bottom:6px}
+.steps button{flex:none;min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer}
+.steps button.cur{background:var(--ice);color:#fff;border-color:var(--ice)}
+.steps button.done{border-color:var(--ok);color:var(--ok)}
+.pick{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.pick.sel{border:2px solid var(--acc);background:light-dark(#fff3f1,#2a1717)}
+.cx{display:inline-flex;gap:3px;vertical-align:middle}.cx i{width:14px;height:6px;border-radius:3px;background:var(--line)}.cx i.f{background:var(--acc)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.q{margin-bottom:22px}.q .row .btn{text-align:left}
+.ab6{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+.ab6 .card{text-align:center}
+.ab6 .fin{font-family:Cinzel,serif;font-size:34px}
+.sheet{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.stat{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.stat div{background:var(--ice);color:#fff;border-radius:10px;padding:8px;text-align:center}
+.stat b{display:block;font-family:Cinzel,serif;font-size:26px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}
+.sk .pr{font-weight:700}
+.tip{border-left:4px solid var(--acc);padding:6px 12px;margin:8px 0;background:var(--bg);border-radius:6px}
+ul{padding-left:20px;margin:0 0 .8em}
+</style>
+<section id="build" class="tab" hidden>
+<div class="band"><div class="wrap">
+<h2>Build a level 1 hero</h2>
+<p>Seven short steps using the 2024 Player's Handbook, the same edition as the sheet your DM gave you. Copy the numbers onto that sheet at the end. Your choices are saved in this browser.</p>
+<div class="scroll"><div class="steps" id="steps"></div></div>
+<div id="bstep" style="margin-top:18px"></div>
+</div></div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<style>
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.roller{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.log{font-size:15px;max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.log div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.log .why{border-left:4px solid var(--acc)}
+.fight{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.hp{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}
+.hp i{display:block;height:100%;background:var(--acc)}
+.ecn{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.ecn span{font-size:13px;padding:3px 8px;border-radius:99px;border:1px solid var(--line)}
+.ecn span.u{text-decoration:line-through;opacity:.5}
+.story{font-size:18px}
+.teach{font-size:15px;border-left:4px solid var(--ice);background:var(--bg);padding:10px 14px;border-radius:6px;margin:12px 0}
+.rp blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--acc);font-style:italic;background:var(--bg);border-radius:6px}
+</style>
+<section id="practice" class="tab" hidden>
+<div class="band"><div class="wrap">
+<h2>Practise before the real thing</h2>
+<p>Everything here is safe to mess up. The adventure and the fight are original scenes in Easthaven, so they won't spoil your DM's campaign.</p>
+<div class="sub" id="psub"></div>
+<div id="pbody"></div>
+</div></div>
+</section>
+
+<!-- ============ REFERENCE ============ -->
+<style>
+.refbar{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-bottom:16px}
+.rgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.rgrid .card h3{font-family:"Source Sans 3",sans-serif;font-size:18px;margin:0 0 4px}
+.rgrid .tag{margin-bottom:6px}
+</style>
+<section id="reference" class="tab" hidden>
+<div class="band"><div class="wrap">
+<h2>Quick reference</h2>
+<p>The rules you'll look up most during play, from the 2024 rules, in plain words. Search or tap a group.</p>
+<div class="refbar"><input id="rq" type="search" placeholder="Search, e.g. prone, dash, stealth" aria-label="Search the rules"><div class="row" id="rchips"></div></div>
+<div class="rgrid" id="rlist"></div>
+</div></div>
+</section>
+
+<!-- ============ AT THE TABLE ============ -->
+<style>
+.pgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.pgrid .wide{grid-column:1/-1}
+.sub3{font-family:"Source Sans 3",sans-serif;font-size:17px;margin:16px 0 8px}
+.rb{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+.rb .btn{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;font-size:15px}
+.rb .btn b{font-size:18px;color:var(--acc)}
+.rb .btn.np{font-weight:400}.rb .btn.np span{color:var(--mut)}
+.pips{display:inline-flex;gap:5px;vertical-align:middle}.pips i{width:16px;height:16px;border-radius:50%;border:2px solid var(--acc)}.pips i.f{background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.chips .btn{min-height:40px;padding:6px 12px;font-size:15px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}.chk input{width:22px;height:22px;min-height:0;flex:none}
+.res{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.res>span:first-child{flex:1 1 170px}
+.path{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-bottom:28px}
+.path a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.path a span{display:block}.path a b{display:block;margin:2px 0}
+.path a.now{border:2px solid var(--acc)}.path a.done{border:2px solid var(--ok)}
+.path .st{font-size:13px;font-weight:700;color:var(--mut)}.path a.now .st{color:var(--acc)}.path a.done .st{color:var(--ok)}
+.coach{border:2px solid var(--ice);margin-bottom:14px}
+.coach ol{padding-left:22px;margin:12px 0 0;max-width:72ch}.coach li{margin-bottom:10px}.coach li .btn{margin:4px 0}
+.heads{margin-bottom:14px}
+.tu{margin-bottom:6px;padding:10px 14px}.tu.used{opacity:.55}.tu.used b{text-decoration:line-through}
+.notes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.notes label{font-weight:700}.notes textarea{font-weight:400;margin-top:4px;resize:vertical}
+</style>
+<section id="play" class="tab" hidden>
+<div class="band"><div class="wrap">
+<h2>At the table</h2>
+<p>Keep this open during your session. Track hit points, roll anything with one tap, and keep notes. It all saves in this browser. Your paper sheet and your DM's word still come first.</p>
+<div id="pl"></div>
+</div></div>
+</section>
+</main>
+
+<button class="fab" id="fab" type="button" aria-expanded="false" aria-controls="fabp" aria-label="Quick dice roller">d20</button>
+<div class="fabp" id="fabp" role="dialog" aria-label="Quick dice roller" hidden>
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Quick roll</b><button class="btn" id="fabx" type="button">Close</button></div>
+<div class="dice" style="gap:6px"><button class="die" data-fd="4">d4</button><button class="die" data-fd="6">d6</button><button class="die" data-fd="8">d8</button><button class="die" data-fd="10">d10</button><button class="die" data-fd="12">d12</button><button class="die" data-fd="20">d20</button><button class="die" data-fd="100">d100</button></div>
+<div class="row" style="margin-top:10px"><button class="btn on" data-fm="n">Normal</button><button class="btn" data-fm="a">Advantage</button><button class="btn" data-fm="d">Disadvantage</button></div>
+<div class="out" id="fabo" role="status">Tap a die. Advantage and disadvantage apply to the d20.</div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<footer class="band" style="background:var(--ice);color:#cfe1ec;font-size:14px"><div class="wrap">Made for new players. Rules summarised from the 2024 Player's Handbook. When this page and your DM disagree, your DM wins.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const r=n=>1+Math.floor(Math.random()*n);
+const md=s=>Math.floor((s-10)/2);
+const sg=n=>(n>=0?'+':'')+n;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AB=['STR','DEX','CON','INT','WIS','CHA'];
+const ABN={STR:'Strength',DEX:'Dexterity',CON:'Constitution',INT:'Intelligence',WIS:'Wisdom',CHA:'Charisma'};
+const SK={Acrobatics:'DEX','Animal Handling':'WIS',Arcana:'INT',Athletics:'STR',Deception:'CHA',History:'INT',Insight:'WIS',Intimidation:'CHA',Investigation:'INT',Medicine:'WIS',Nature:'INT',Perception:'WIS',Performance:'CHA',Persuasion:'CHA',Religion:'INT','Sleight of Hand':'DEX',Stealth:'DEX',Survival:'WIS'};
+const SKN=Object.keys(SK);
+
+/* ---------- routing ---------- */
+const TABS=['basics','build','practice','reference','play'];
+function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:'basics';
+ $$('.tab').forEach(s=>s.hidden=s.id!==t);$$('nav a').forEach(a=>a.getAttribute('href')==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ renderPath();if(t==='play')renderPlay();
+ if(TABS.includes(h)){const y=$('header').offsetHeight;if(scrollY>y)scrollTo(0,y)}}
+addEventListener('hashchange',route);
+
+/* ---------- BASICS ---------- */
+const DICE=[[4,'Small damage, like a dagger. Shaped like a pyramid.'],[6,'Damage for many weapons and spells; Sneak Attack.'],[8,'Damage for longswords and bows; many heroes\' hit points.'],[10,'Heavy weapons and some spells. Roll two for d100.'],[12,'The barbarian\'s die: greataxes and big hit points.'],[20,'The big one. Every attack, check and saving throw.'],[100,'Percentile: roll two d10s, one for tens and one for units. Rare, used for random tables.']];
+$('#dset').innerHTML=DICE.map(([n])=>`<button class="die" data-d="${n}">d${n}</button>`).join('');
+$('#dset').addEventListener('click',e=>{const b=e.target.closest('.die');if(!b)return;$$('.die').forEach(x=>x.classList.remove('on'));b.classList.add('on');const n=+b.dataset.d,v=r(n),d=DICE.find(x=>x[0]===n);
+ $('#dout').innerHTML=`<span class="big">${v}</span> &nbsp;on a d${n}. ${d[1]}${n===20&&v===20?' <b>A natural 20!</b> On an attack, that\'s a critical hit.':''}${n===20&&v===1?' <b>A natural 1.</b> On an attack, that\'s an automatic miss.':''}`});
+$$('[data-cl]').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.cl,a=r(20),c=r(20);const k=m==='n'?a:m==='a'?Math.max(a,c):Math.min(a,c);const t=k+5;
+ $('#clout').innerHTML=`${m==='n'?`You rolled <b>${a}</b>.`:`You rolled <b>${a}</b> and <b>${c}</b> and keep the ${m==='a'?'higher':'lower'}: <b>${k}</b>.`} ${k} + 5 = <span class="big">${t}</span> vs DC 15. ${t>=15?'<b style="color:var(--ok)">Success!</b> You haul yourself over the frozen lip of the ridge.':'<b style="color:var(--acc)">Failure.</b> Your boot slips on the ice. The DM decides what happens next, maybe a slide back down or a scraped hand.'}`}));
+const sl=$('#slide');sl.addEventListener('input',()=>{$('#slv').textContent=sl.value;$('#slm').textContent=sg(md(+sl.value))});
+const ABX=[['STR','Strength','Muscle. Lifting, climbing, swinging heavy weapons.','Dragging a sled through deep snow.'],['DEX','Dexterity','Agility. Sneaking, dodging, bows and light blades.','Crossing a thin sheet of ice without falling.'],['CON','Constitution','Toughness. Your hit points and staying power.','Enduring a night in a howling blizzard.'],['INT','Intelligence','Knowledge and reasoning. Wizards use it for magic.','Recalling the legend behind a frozen ruin.'],['WIS','Wisdom','Awareness and instinct. Spotting things, reading people.','Noticing wolf tracks half-covered by snow.'],['CHA','Charisma','Force of personality. Persuading, lying, performing.','Talking a stubborn Easthaven fisher into helping.']];
+$('#abl').innerHTML=ABX.map(a=>`<div><b>${a[1]}</b> <span class="mut sm">${a[0]}</span><br>${a[2]}<br><span class="sm mut">In Icewind Dale: ${a[3]}</span></div>`).join('');
+const GL=[['Dungeon Master (DM)','Runs the game: describes the world, plays the monsters and townsfolk, and makes rules calls.'],['Player character (PC)','A hero run by a player. Everyone else in the world is a non-player character (NPC), voiced by the DM.'],['Modifier','The number added to a d20 roll. It comes from an ability score, plus your proficiency bonus if you\'re trained.'],['Difficulty Class (DC)','The target number for a check or save. 10 is easy, 15 medium, 20 hard.'],['Armor Class (AC)','How hard you are to hit. An attack must meet or beat it.'],['Hit Points (HP)','How much punishment you can take. At 0 you fall unconscious and start making death saving throws.'],['Initiative','A Dexterity roll at the start of combat that sets the turn order.'],['Critical hit','A natural 20 on an attack: roll the damage dice twice.'],['Cantrip','A simple spell a caster can use as often as they like.'],['Spell slot','Fuel for bigger spells. Used up when you cast and refilled on a rest.'],['Concentration','Some spells last while you focus. Cast another such spell, or get hurt and fail a Constitution save, and it ends.'],['Short and long rest','An hour\'s breather to spend Hit Point Dice and heal, or a full night that restores you.'],['Heroic Inspiration','A reward that lets you reroll any one die. The DM gives it for great play, and humans get it after each long rest.'],['Origin feat','A special talent from your background, such as Alert or Tough.'],['Session and campaign','A session is one night of play. A campaign is the whole story across many sessions.'],['Party','Your group of adventurers.']];
+$('#gloss').innerHTML=GL.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('');
+
+/* ---------- DATA ---------- */
+const CLS=[
+{id:'Barbarian',hd:12,pri:'Strength',cx:1,sv:['STR','CON'],ar:'Light and medium armour, shields',sk:['Animal Handling','Athletics','Intimidation','Nature','Perception','Survival'],n:2,ft:['Rage: extra damage and resist physical blows','Unarmored Defense','Weapon Mastery'],d:'A fury-driven warrior who shrugs off blows and hits like an avalanche.',pl:'Charge in, Rage, hit hard. Very few rules to track.',o:['STR','CON','DEX','WIS','CHA','INT'],atk:['Greataxe','1d12','STR']},
+{id:'Bard',hd:8,pri:'Charisma',cx:2,sv:['DEX','CHA'],ar:'Light armour',sk:SKN,n:3,ft:['Bardic Inspiration: give allies a bonus die','Spellcasting'],d:'A performer whose music and words carry real magic.',pl:'Help friends, talk your way through trouble, cast useful spells.',o:['CHA','DEX','CON','WIS','INT','STR'],atk:['Dagger','1d4','DEX'],ca:'CHA'},
+{id:'Cleric',hd:8,pri:'Wisdom',cx:2,sv:['WIS','CHA'],ar:'Light and medium armour, shields',sk:['History','Insight','Medicine','Persuasion','Religion'],n:2,ft:['Spellcasting','Divine Order: Protector (heavy armour) or Thaumaturge (extra cantrip)'],d:'A champion of a god, healing friends and smiting foes.',pl:'Keep the party alive, wear armour, cast holy spells.',o:['WIS','CON','STR','DEX','CHA','INT'],atk:['Mace','1d6','STR'],ca:'WIS'},
+{id:'Druid',hd:8,pri:'Wisdom',cx:3,sv:['INT','WIS'],ar:'Light armour, shields',sk:['Arcana','Animal Handling','Insight','Medicine','Nature','Perception','Religion','Survival'],n:2,ft:['Spellcasting','Druidic (secret language)','Primal Order: Magician or Warden'],d:'A guardian of the wild who commands nature and later takes animal shapes.',pl:'Flexible nature magic. More options to learn.',o:['WIS','CON','DEX','INT','CHA','STR'],atk:['Sickle','1d4','STR'],ca:'WIS'},
+{id:'Fighter',hd:10,pri:'Strength or Dexterity',cx:1,sv:['STR','CON'],ar:'All armour, shields',sk:['Acrobatics','Animal Handling','Athletics','History','Insight','Intimidation','Persuasion','Perception','Survival'],n:2,ft:['Fighting Style','Second Wind: heal yourself as a bonus action','Weapon Mastery'],d:'A master of weapons and armour, steady in any fight.',pl:'The classic first character. Tough, clear, hard to get wrong.',o:['STR','CON','DEX','WIS','CHA','INT'],atk:['Greatsword','2d6','STR']},
+{id:'Monk',hd:8,pri:'Dexterity and Wisdom',cx:2,sv:['STR','DEX'],ar:'None',sk:['Acrobatics','Athletics','History','Insight','Religion','Stealth'],n:2,ft:['Martial Arts: quick unarmed strikes','Unarmored Defense'],d:'A disciplined martial artist who fights with fists and speed.',pl:'Fast, mobile, lots of small hits.',o:['DEX','WIS','CON','STR','INT','CHA'],atk:['Unarmed strike','1d6','DEX']},
+{id:'Paladin',hd:10,pri:'Strength and Charisma',cx:2,sv:['WIS','CHA'],ar:'All armour, shields',sk:['Athletics','Insight','Intimidation','Medicine','Persuasion','Religion'],n:2,ft:['Lay On Hands: a pool of healing','Spellcasting','Weapon Mastery'],d:'A holy knight bound by a sacred oath.',pl:'Heavy armour, big hits, some healing. Sturdy and forgiving.',o:['STR','CHA','CON','WIS','DEX','INT'],atk:['Longsword','1d8','STR'],ca:'CHA'},
+{id:'Ranger',hd:10,pri:'Dexterity and Wisdom',cx:2,sv:['STR','DEX'],ar:'Light and medium armour, shields',sk:['Animal Handling','Athletics','Insight','Investigation','Nature','Perception','Stealth','Survival'],n:3,ft:['Spellcasting','Favored Enemy: Hunter\'s Mark','Weapon Mastery'],d:'A hunter and tracker at home in the wilderness.',pl:'A bow, tracking skills and a little nature magic. Perfect for the tundra.',o:['DEX','WIS','CON','STR','INT','CHA'],atk:['Longbow','1d8','DEX'],ca:'WIS'},
+{id:'Rogue',hd:8,pri:'Dexterity',cx:2,sv:['DEX','INT'],ar:'Light armour',sk:['Acrobatics','Athletics','Deception','Insight','Intimidation','Investigation','Perception','Persuasion','Sleight of Hand','Stealth'],n:4,ft:['Expertise: double proficiency in two skills','Sneak Attack: +1d6 damage','Thieves\' Cant','Weapon Mastery'],d:'A sneaky expert with skills for every problem.',pl:'Lots of skills and one big sneaky hit per turn.',o:['DEX','CON','WIS','INT','CHA','STR'],atk:['Shortbow','1d6','DEX']},
+{id:'Sorcerer',hd:6,pri:'Charisma',cx:3,sv:['CON','CHA'],ar:'None',sk:['Arcana','Deception','Insight','Intimidation','Persuasion','Religion'],n:2,ft:['Spellcasting','Innate Sorcery: briefly boost your spells'],d:'Magic flows in your blood. You never had to study it.',pl:'Explosive spells, fragile body. Stay behind the front line.',o:['CHA','CON','DEX','WIS','INT','STR'],atk:['Dagger','1d4','DEX'],ca:'CHA'},
+{id:'Warlock',hd:8,pri:'Charisma',cx:2,sv:['WIS','CHA'],ar:'Light armour',sk:['Arcana','Deception','History','Intimidation','Investigation','Nature','Religion'],n:2,ft:['Eldritch Invocations','Pact Magic: few spell slots, back after a short rest'],d:'You struck a bargain with a mysterious, powerful patron.',pl:'A reliable blast cantrip and spooky powers. Great backstory hooks.',o:['CHA','CON','DEX','WIS','INT','STR'],atk:['Dagger','1d4','DEX'],ca:'CHA'},
+{id:'Wizard',hd:6,pri:'Intelligence',cx:3,sv:['INT','WIS'],ar:'None',sk:['Arcana','History','Insight','Investigation','Medicine','Nature','Religion'],n:2,ft:['Spellcasting from a spellbook','Ritual Adept','Arcane Recovery'],d:'A scholar who masters magic through study.',pl:'The biggest spell list, and the most to keep track of.',o:['INT','CON','DEX','WIS','CHA','STR'],atk:['Dagger','1d4','DEX'],ca:'INT'}];
+const ACF={Barbarian:m=>10+m.DEX+m.CON,Monk:m=>10+m.DEX+m.WIS,Fighter:()=>16,Paladin:()=>18,Cleric:m=>15+Math.min(m.DEX,2),Druid:m=>13+m.DEX,Ranger:m=>12+m.DEX,Rogue:m=>11+m.DEX,Bard:m=>11+m.DEX,Warlock:m=>11+m.DEX,Sorcerer:m=>10+m.DEX,Wizard:m=>10+m.DEX};
+const ACN={Barbarian:'no armour (Unarmored Defense)',Monk:'no armour (Unarmored Defense)',Fighter:'chain mail',Paladin:'chain mail and shield',Cleric:'chain shirt and shield',Druid:'leather armour and shield',Ranger:'studded leather',Rogue:'leather armour',Bard:'leather armour',Warlock:'leather armour',Sorcerer:'no armour',Wizard:'no armour'};
+const FEAT={Alert:'Add your proficiency bonus to initiative, and you can swap initiative with a willing ally.',Crafter:'Proficiency with three artisan\'s tools, discounts on gear and faster crafting.','Magic Initiate (Cleric)':'Learn two cleric cantrips and one level 1 cleric spell.','Magic Initiate (Druid)':'Learn two druid cantrips and one level 1 druid spell.','Magic Initiate (Wizard)':'Learn two wizard cantrips and one level 1 wizard spell.',Skilled:'Gain proficiency in three skills or tools of your choice.',Musician:'Play an instrument to give allies Heroic Inspiration after a rest.',Tough:'Your hit point maximum rises by 2 per level.',Healer:'Use a healer\'s kit to heal allies; reroll 1s on healing dice.',Lucky:'Luck points (equal to your proficiency bonus) give you advantage, or impose disadvantage on an attack against you.','Tavern Brawler':'Stronger unarmed strikes; reroll 1s on their damage; shove after hitting.','Savage Attacker':'Once per turn, roll weapon damage twice and keep the higher.'};
+const BG=[
+{id:'Acolyte',ab:['INT','WIS','CHA'],f:'Magic Initiate (Cleric)',sk:['Insight','Religion'],t:'Calligrapher\'s supplies',d:'You served in a temple.'},
+{id:'Artisan',ab:['STR','DEX','INT'],f:'Crafter',sk:['Investigation','Persuasion'],t:'One set of artisan\'s tools',d:'You learned a craft. Bone carving, perhaps?'},
+{id:'Charlatan',ab:['DEX','CON','CHA'],f:'Skilled',sk:['Deception','Sleight of Hand'],t:'Forgery kit',d:'You conned people, maybe the reason you fled north.'},
+{id:'Criminal',ab:['DEX','CON','INT'],f:'Alert',sk:['Sleight of Hand','Stealth'],t:'Thieves\' tools',d:'You lived outside the law. The Ten Towns ask few questions.'},
+{id:'Entertainer',ab:['STR','DEX','CHA'],f:'Musician',sk:['Acrobatics','Performance'],t:'A musical instrument',d:'You performed for crowds in taverns and squares.'},
+{id:'Farmer',ab:['STR','CON','WIS'],f:'Tough',sk:['Animal Handling','Nature'],t:'Carpenter\'s tools',d:'You worked hard land, so the tundra doesn\'t scare you.'},
+{id:'Guard',ab:['STR','INT','WIS'],f:'Alert',sk:['Athletics','Perception'],t:'A gaming set',d:'You kept watch over a town\'s walls.'},
+{id:'Guide',ab:['DEX','CON','WIS'],f:'Magic Initiate (Druid)',sk:['Stealth','Survival'],t:'Cartographer\'s tools',d:'You led travellers through the wilds. Ideal for Icewind Dale.'},
+{id:'Hermit',ab:['CON','WIS','CHA'],f:'Healer',sk:['Medicine','Religion'],t:'Herbalism kit',d:'You lived alone, far from others.'},
+{id:'Merchant',ab:['CON','INT','CHA'],f:'Lucky',sk:['Animal Handling','Persuasion'],t:'Navigator\'s tools',d:'You traded goods along long, cold roads.'},
+{id:'Noble',ab:['STR','INT','CHA'],f:'Skilled',sk:['History','Persuasion'],t:'A gaming set',d:'You were born to privilege. Why trade it for the frozen north?'},
+{id:'Sage',ab:['CON','INT','WIS'],f:'Magic Initiate (Wizard)',sk:['Arcana','History'],t:'Calligrapher\'s supplies',d:'You spent years studying books and lore.'},
+{id:'Sailor',ab:['STR','DEX','WIS'],f:'Tavern Brawler',sk:['Acrobatics','Perception'],t:'Navigator\'s tools',d:'You worked the water. Easthaven\'s fishing boats would feel familiar.'},
+{id:'Scribe',ab:['DEX','INT','WIS'],f:'Skilled',sk:['Investigation','Perception'],t:'Calligrapher\'s supplies',d:'You copied texts and kept careful records.'},
+{id:'Soldier',ab:['STR','DEX','CON'],f:'Savage Attacker',sk:['Athletics','Intimidation'],t:'A gaming set',d:'You trained for war and served in an army.'},
+{id:'Wayfarer',ab:['DEX','WIS','CHA'],f:'Lucky',sk:['Insight','Stealth'],t:'Thieves\' tools',d:'You grew up poor on the streets and learned to survive.'}];
+const SP=[
+{id:'Aasimar',spd:30,tr:['Celestial Resistance to necrotic and radiant damage','Darkvision 60 ft','Healing Hands','Light Bearer (Light cantrip)','Celestial Revelation from level 3'],d:'Mortals touched by the light of the heavens.'},
+{id:'Dragonborn',spd:30,tr:['Draconic Ancestry: pick a dragon type and its damage','Breath Weapon','Damage Resistance to that type','Darkvision 60 ft','Draconic Flight from level 5'],d:'Proud folk with the blood of dragons.'},
+{id:'Dwarf',spd:30,tr:['Darkvision 120 ft','Dwarven Resilience: resist poison','Dwarven Toughness: +1 HP per level','Stonecunning'],d:'Stout, stubborn and hard to kill.',hp:1},
+{id:'Elf',spd:30,tr:['Darkvision 60 ft','Elven Lineage: drow, high or wood elf magic','Fey Ancestry: advantage against being charmed','Keen Senses: one extra skill','Trance: rest in 4 hours'],d:'Graceful, long-lived and magical. Wood elves move 35 ft.',xs:['Insight','Perception','Survival']},
+{id:'Gnome',spd:30,tr:['Darkvision 60 ft','Gnomish Cunning: advantage on Int, Wis and Cha saves','Gnomish Lineage: forest or rock gnome magic'],d:'Small, curious and clever tinkerers.'},
+{id:'Goliath',spd:35,tr:['Giant Ancestry: e.g. Frost\'s Chill (extra cold damage, slows foes) or Stone\'s Endurance (reduce damage)','Large Form from level 5','Powerful Build'],d:'Towering mountain folk. The Spine of the World is their home ground.'},
+{id:'Halfling',spd:30,tr:['Brave: advantage against being frightened','Halfling Nimbleness','Luck: reroll a natural 1 on any d20 test','Naturally Stealthy'],d:'Small, cheerful and lucky.'},
+{id:'Human',spd:30,tr:['Resourceful: Heroic Inspiration after every long rest','Skillful: one extra skill','Versatile: an extra origin feat'],d:'Adaptable and ambitious. Most of the Ten Towns\' folk are human.',xs:SKN},
+{id:'Orc',spd:30,tr:['Adrenaline Rush: Dash as a bonus action and gain temporary HP','Darkvision 120 ft','Relentless Endurance: drop to 1 HP instead of 0, once per long rest'],d:'Fierce, hardy and relentless.'},
+{id:'Tiefling',spd:30,tr:['Darkvision 60 ft','Fiendish Legacy: a resistance and spells','Otherworldly Presence (Thaumaturgy cantrip)'],d:'Marked by a fiendish heritage, often mistrusted.'}];
+
+/* ---------- BUILD STATE ---------- */
+const blank=()=>({step:0,q:{},cls:null,bg:null,sp:null,as:{},bm:'21',b2:null,b1:null,sk:[],xs:'',name:'',look:'',why:''});
+let C=blank();
+try{const s=JSON.parse(localStorage.getItem('iwd-char-v1')||'null');if(s)C=Object.assign(blank(),s)}catch(e){}
+const save=()=>{try{localStorage.setItem('iwd-char-v1',JSON.stringify(C))}catch(e){}};
+const STEPS=['Quiz','Class','Background','Species','Abilities','Skills','Details','Sheet'];
+const cls=()=>CLS.find(c=>c.id===C.cls),bg=()=>BG.find(b=>b.id===C.bg),sp=()=>SP.find(s=>s.id===C.sp);
+function scores(){const o={};const b=bg();AB.forEach(a=>{let v=C.as[a]||8;if(b&&b.ab.includes(a)){if(C.bm==='111')v+=1;else{if(C.b2===a)v+=2;if(C.b1===a)v+=1}}o[a]=Math.min(20,v)});return o}
+function ready(i){return [true,!!C.cls,!!C.bg,!!C.sp,AB.every(a=>C.as[a])&&(C.bm==='111'||(C.b2&&C.b1&&C.b2!==C.b1)),!!cls()&&C.sk.length===cls().n&&(!(sp()&&sp().xs)||!!C.xs),true,true][i]}
+function canGo(i){for(let k=1;k<i;k++)if(!ready(k))return false;return true}
+
+const QZ=[
+{q:'A snow troll smashes through the tavern door. What do you do?',a:[['Charge it with a big weapon',{Barbarian:3,Fighter:3,Paladin:2}],['Shoot it from across the room',{Ranger:3,Rogue:1,Fighter:1}],['Hurl magic at it',{Wizard:3,Sorcerer:3,Warlock:2}],['Shield and heal my friends',{Cleric:3,Paladin:2,Druid:2,Bard:1}],['Slip behind it for a sneaky strike',{Rogue:3,Monk:2,Ranger:1}]]},
+{q:'Between fights, you\'d most enjoy…',a:[['Talking people round',{Bard:3,Warlock:2,Paladin:1,Sorcerer:1}],['Tracking and exploring the wilds',{Ranger:3,Druid:3,Barbarian:1}],['Solving mysteries and old lore',{Wizard:3,Cleric:1,Rogue:1,Warlock:1}],['Sneaking and picking locks',{Rogue:3,Monk:1}],['Training and keeping watch',{Fighter:2,Monk:2,Paladin:1}]]},
+{q:'How much do you want to keep track of?',a:[['Keep it simple',{Fighter:3,Barbarian:3,Rogue:1,Monk:1}],['A few interesting choices',{Rogue:2,Paladin:2,Ranger:2,Monk:2,Warlock:2}],['Lots of spells and options',{Wizard:3,Druid:3,Cleric:2,Bard:2,Sorcerer:2}]]},
+{q:'Where does your hero\'s power come from?',a:[['Training and muscle',{Fighter:2,Barbarian:2,Monk:2,Rogue:2}],['Nature and the wild',{Druid:3,Ranger:3,Barbarian:1}],['A god or a sacred oath',{Cleric:3,Paladin:3}],['Magic in my blood',{Sorcerer:3}],['Years of study',{Wizard:3}],['A bargain with something strange',{Warlock:3}],['Music and words',{Bard:3}]]},
+{q:'Which image fits your hero best?',sp:1,a:[['Huge and rugged mountain folk',{Goliath:3,Dwarf:1}],['Short, stout and stubborn',{Dwarf:3}],['Small, quick and lucky',{Halfling:3,Gnome:2}],['Graceful and ancient',{Elf:3}],['An ordinary person, ready for anything',{Human:3}],['Touched by something unearthly',{Tiefling:2,Aasimar:2}],['Dragon blood and pride',{Dragonborn:3}],['Fierce and impossible to stop',{Orc:3}]]}];
+function quizResult(){const c={},s={};QZ.forEach((q,i)=>{const k=C.q[i];if(k==null)return;Object.entries(q.a[k][1]).forEach(([n,v])=>{(q.sp?s:c)[n]=((q.sp?s:c)[n]||0)+v})});
+ return{c:Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]),s:Object.entries(s).sort((a,b)=>b[1]-a[1])[0]?.[0]}}
+
+const cxb=n=>`<span class="cx" title="Complexity ${n} of 3">${[1,2,3].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`;
+
+function renderBuild(){
+ $('#steps').innerHTML=STEPS.map((s,i)=>`<button data-go="${i}" class="${i===C.step?'cur':ready(i)&&i<7&&i>0?'done':''}" ${canGo(i)?'':'disabled'}>${i+1}. ${s}</button>`).join('');
+ const B=$('#bstep');let h='';const st=C.step;
+ const nav=(nextOk=true,label='Next')=>`<div class="nav2">${st>0?'<button class="btn" data-go="'+(st-1)+'">Back</button>':'<span></span>'}${st<7?`<button class="btn p" data-go="${st+1}" ${nextOk?'':'disabled'}>${label}</button>`:''}</div>`;
+ if(st===0){const res=quizResult();const done=QZ.every((q,i)=>C.q[i]!=null);
+  h=`<h3>Not sure what to play? Answer five questions</h3><p class="mut">Or skip straight to choosing a class.</p>`+QZ.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="row" style="margin-top:8px">${q.a.map((a,k)=>`<button class="btn ${C.q[i]===k?'on':''}" data-q="${i}:${k}">${a[0]}</button>`).join('')}</div></div>`).join('');
+  if(done){h+=`<div class="card" style="border:2px solid var(--acc)"><h3>Your suggestions</h3><p>Try <b>${res.c[0]}</b>${res.c[1]?` or <b>${res.c[1]}</b>`:''}, as a <b>${res.s}</b>.</p><div class="row">${res.c.map(c=>`<button class="btn p" data-qc="${c}">Go with ${c}</button>`).join('')}</div></div>`}
+  h+=nav(true,done?'Choose my own class':'Skip the quiz');}
+ if(st===1){h=`<h3>Choose a class: what your hero does</h3><p class="mut">The bars show how much there is to learn. Fighter, Barbarian and Paladin are the gentlest starts.</p><div class="grid">`+CLS.map(c=>`<button class="card pick ${C.cls===c.id?'sel':''}" data-cls="${c.id}"><h3>${c.id}</h3><div class="sm mut">Complexity ${cxb(c.cx)} · d${c.hd} hit die · ${c.pri}</div><p style="margin-top:8px">${c.d}</p><p class="sm"><b>Plays like:</b> ${c.pl}</p></button>`).join('')+`</div>`+nav(!!C.cls);}
+ if(st===2){h=`<h3>Choose a background: who you were before adventuring</h3><p class="mut">In the 2024 rules, your background gives your ability score increases, an origin feat, two skills and a tool. The Icewind Dale angle is a good backstory question: why did you come this far north?</p><div class="grid">`+BG.map(b=>`<button class="card pick ${C.bg===b.id?'sel':''}" data-bg="${b.id}"><h3>${b.id}</h3><p>${b.d}</p><div class="sm"><b>Abilities:</b> ${b.ab.map(a=>ABN[a]).join(', ')}<br><b>Feat:</b> ${b.f}<br><b>Skills:</b> ${b.sk.join(', ')}<br><b>Tool:</b> ${b.t}</div></button>`).join('')+`</div>`+(bg()?`<p class="tip" style="margin-top:14px"><b>${bg().f}:</b> ${FEAT[bg().f]}</p>`:'')+nav(!!C.bg);}
+ if(st===3){h=`<h3>Choose a species: your hero's people</h3><p class="mut">Species gives physical traits and some special abilities. In the 2024 rules it doesn't change your ability scores, so pick what you find fun.</p><div class="grid">`+SP.map(s=>`<button class="card pick ${C.sp===s.id?'sel':''}" data-sp="${s.id}"><h3>${s.id}</h3><p>${s.d}</p><ul class="sm">${s.tr.map(t=>`<li>${t}</li>`).join('')}</ul><div class="sm mut">Speed ${s.spd} ft</div></button>`).join('')+`</div>`+nav(!!C.sp);}
+ if(st===4){const c=cls(),b=bg();const used=Object.values(C.as);const S=scores();
+  h=`<h3>Set your ability scores</h3><p class="mut">Use the standard array: give 15, 14, 13, 12, 10 and 8 to the six abilities, one each. Put the highest in your ${c?c.id.toLowerCase()+'\'s':'class\'s'} main ability (${c?c.pri:'see your class'}).</p><div class="row" style="margin-bottom:14px"><button class="btn p" id="sugg">Fill in the recommended spread</button><button class="btn" id="clr">Clear</button></div><div class="ab6">`+AB.map(a=>`<div class="card"><label for="as-${a}"><b>${ABN[a]}</b></label><select id="as-${a}" data-as="${a}"><option value="">–</option>${[15,14,13,12,10,8].map(v=>`<option ${C.as[a]===v?'selected':''} ${used.includes(v)&&C.as[a]!==v?'disabled':''}>${v}</option>`).join('')}</select><div class="fin">${S[a]}</div><div class="mut sm">modifier ${sg(md(S[a]))}</div></div>`).join('')+`</div>`;
+  if(b){h+=`<div class="card" style="margin-top:14px"><h3>Background boost (${b.id})</h3><p class="sm">Your background lets you raise ${b.ab.map(a=>ABN[a]).join(', ')}. Choose +2 to one and +1 to another, or +1 to all three.</p><div class="row"><button class="btn ${C.bm==='21'?'on':''}" data-bm="21">+2 and +1</button><button class="btn ${C.bm==='111'?'on':''}" data-bm="111">+1, +1, +1</button></div>${C.bm==='21'?`<div class="grid" style="margin-top:10px"><label>+2 to<select id="b2">${['<option value="">Choose</option>',...b.ab.map(a=>`<option value="${a}" ${C.b2===a?'selected':''}>${ABN[a]}</option>`)].join('')}</select></label><label>+1 to<select id="b1">${['<option value="">Choose</option>',...b.ab.map(a=>`<option value="${a}" ${C.b1===a?'selected':''} ${C.b2===a?'disabled':''}>${ABN[a]}</option>`)].join('')}</select></label></div>`:''}</div>`}
+  h+=nav(ready(4));}
+ if(st===5){const c=cls(),b=bg(),s=sp();const opts=c.sk.filter(k=>!b.sk.includes(k));
+  h=`<h3>Choose ${c.n} ${c.id.toLowerCase()} skills</h3><p class="mut">Being proficient in a skill adds +2 to those checks. Your background already gives you <b>${b.sk.join(' and ')}</b>.</p><div class="row">`+opts.map(k=>`<button class="btn ${C.sk.includes(k)?'on':''}" data-sk="${k}" ${!C.sk.includes(k)&&C.sk.length>=c.n?'disabled':''}>${k} <span class="mut sm">${SK[k]}</span></button>`).join('')+`</div><p class="sm mut" style="margin-top:8px">${C.sk.length} of ${c.n} chosen. For the cold north, Survival, Perception and Nature are always useful.</p>`;
+  if(s&&s.xs){h+=`<div class="card" style="margin-top:14px"><label for="xs"><b>${s.id} bonus skill</b> (${s.id==='Human'?'Skillful':'Keen Senses'})</label><select id="xs"><option value="">Choose</option>${s.xs.filter(k=>!b.sk.includes(k)&&!C.sk.includes(k)).map(k=>`<option ${C.xs===k?'selected':''}>${k}</option>`).join('')}</select></div>`}
+  h+=nav(ready(5));}
+ if(st===6){h=`<h3>Bring your hero to life</h3><p class="mut">A few details for the story. Leave anything blank you haven't decided yet.</p><div class="grid"><label>Name<input id="nm" value="${esc(C.name)}" placeholder="e.g. Sigrid Coldwater"></label><label>Look and personality<textarea id="lk" rows="3" placeholder="Scarred hands, laughs too loud, hates the cold">${esc(C.look)}</textarea></label></div><label style="display:block;margin-top:12px">Why are you in Easthaven, answering the call for help?<textarea id="wy" rows="3" placeholder="Pick a prompt below or write your own">${esc(C.why)}</textarea></label><p class="sm" style="margin-top:10px"><b>Story prompts</b>, tap to use one:</p><div class="row">${['I\'m running from something in the south and need coin to keep moving.','Someone I love went into the mountains last winter and never came back.','I owe a debt to an Easthaven fisher who pulled me from the frozen lake.','I want my name in songs, and a call-to-arms is how heroes begin.','A dream showed me snow-covered peaks and a town crying for help.'].map(p=>`<button class="btn sm" data-pr="${esc(p)}" style="text-align:left">${p}</button>`).join('')}</div>`+nav(true,'See my character sheet');}
+ if(st===7)h=sheet()+nav();
+ B.innerHTML=h;save();
+}
+function hero(){const c=cls(),b=bg(),s=sp();if(!c||!b||!s||!ready(4))return null;const S=scores(),m={};AB.forEach(a=>m[a]=md(S[a]));const prof=new Set([...b.sk,...C.sk,...(C.xs?[C.xs]:[])]);
+ return{name:C.name||'Your hero',S,m,prof,sv:c.sv,pb:2,c,b,s}}
+function sheet(){const H=hero();if(!H)return'<p>Finish the earlier steps first.</p>';const{c,b,s,m,S}=H;
+ const hp=c.hd+m.CON+(s.hp||0)+(b.f==='Tough'?2:0);const ac=ACF[c.id](m);const ini=m.DEX+(b.f==='Alert'?2:0);const per=10+m.WIS+(H.prof.has('Perception')?2:0);
+ const am=m[c.atk[2]],ab=am+2;
+ const tips=[];
+ tips.push('Ask your DM whether they\'re using extreme cold rules. Cold-weather clothing is usually what keeps you safe.');
+ if(m.CON<=0)tips.push('Your Constitution is low. Freezing weather often calls for Constitution saving throws, so stay close to the fire and your friends.');
+ if(!H.prof.has('Survival'))tips.push('Nobody\'s born knowing the tundra. If no one in your party has Survival, hire a guide or stick together in whiteouts.');else tips.push('You\'re proficient in Survival, so you\'ll often be the one finding shelter and following tracks. Speak up when the party is lost.');
+ if(['Dwarf','Orc'].includes(s.id))tips.push('Darkvision 120 ft is a real gift in a land with long, dark winter nights.');
+ if(s.id==='Dragonborn')tips.push('Creatures of the north often shrug off cold, so a fire-breathing ancestry (red, gold or brass) is handy. White or silver gives you cold resistance instead.');
+ if(s.id==='Goliath')tips.push('Frost\'s Chill suits the setting, but icy creatures may resist cold. Stone\'s Endurance is a safe all-rounder.');
+ if(['Wizard','Sorcerer'].includes(c.id))tips.push('Consider the Fire Bolt cantrip. Many cold-climate creatures are weak to fire, and fire is welcome around camp.');
+ if(c.id==='Druid')tips.push('Produce Flame gives light and a ranged attack, both welcome on a dark frozen night.');
+ if(c.id==='Ranger')tips.push('Your tracking and survival knowledge make you the party\'s guide across the ice.');
+ if(c.hd<=6)tips.push(`With a d${c.hd} hit die you're fragile. Stand behind the front line, and keep an eye on your hit points.`);
+ const sk=SKN.map(k=>{const p=H.prof.has(k);return`<span class="${p?'pr':''}">${p?'● ':'○ '}${k} <span class="mut sm">${SK[k]}</span></span><span class="${p?'pr':''}">${sg(m[SK[k]]+(p?2:0))}</span>`}).join('');
+ return`<div class="card" style="background:var(--ice);color:#fff;border:0;margin-bottom:14px"><h3 style="font-size:30px;margin:0">${esc(H.name)}</h3><div>Level 1 ${s.id} ${c.id} · ${b.id} background</div></div>
+<div class="stat" style="margin-bottom:14px">${AB.map(a=>`<div><span class="sm">${ABN[a]}</span><b>${sg(m[a])}</b><span class="sm">score ${S[a]}</span></div>`).join('')}</div>
+<div class="stat" style="margin-bottom:14px"><div><span class="sm">Hit points</span><b>${hp}</b></div><div><span class="sm">Armor Class</span><b>${ac}</b></div><div><span class="sm">Initiative</span><b>${sg(ini)}</b></div><div><span class="sm">Speed</span><b>${s.spd}</b><span class="sm">ft</span></div><div><span class="sm">Proficiency</span><b>+2</b></div><div><span class="sm">Passive Perception</span><b>${per}</b></div></div>
+<div class="sheet">
+<div class="card"><h3>Saving throws</h3><div class="sk">${AB.map(a=>{const p=c.sv.includes(a);return`<span class="${p?'pr':''}">${p?'● ':'○ '}${ABN[a]}</span><span class="${p?'pr':''}">${sg(m[a]+(p?2:0))}</span>`}).join('')}</div><h3 style="margin-top:16px">Attacks</h3><p>${c.atk[0]}: <b>${sg(ab)}</b> to hit, ${c.atk[1]}${sg(am)} damage${c.id==='Rogue'?', plus 1d6 Sneak Attack once per turn when you have advantage or an ally is next to the target':''}.</p>${c.ca?`<p>Spell attack <b>${sg(2+m[c.ca])}</b> · Spell save DC <b>${8+2+m[c.ca]}</b> (uses ${ABN[c.ca]})</p>`:''}<p class="sm mut">AC assumes ${ACN[c.id]} from your class's starting gear. Hit points: d${c.hd} max + Constitution${s.hp?' + Dwarven Toughness':''}${b.f==='Tough'?' + Tough':''}.</p></div>
+<div class="card"><h3>Skills</h3><div class="sk">${sk}</div><p class="sm mut" style="margin-top:8px">● = proficient (+2 added)</p></div>
+<div class="card"><h3>Features</h3><p><b>${c.id}:</b></p><ul>${c.ft.map(f=>`<li>${f}</li>`).join('')}</ul><p><b>${s.id}:</b></p><ul>${s.tr.map(f=>`<li>${f}</li>`).join('')}</ul><p><b>${b.f}</b> (origin feat): ${FEAT[b.f]}</p><p class="sm"><b>Tool:</b> ${b.t} · <b>Armour:</b> ${c.ar}</p></div>
+<div class="card"><h3>Icewind Dale survival tips</h3>${tips.map(t=>`<div class="tip">${t}</div>`).join('')}${C.look||C.why?`<h3 style="margin-top:16px">Story</h3>${C.look?`<p>${esc(C.look)}</p>`:''}${C.why?`<p><b>Why Easthaven:</b> ${esc(C.why)}</p>`:''}`:''}</div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Next steps</h3><ul><li>Copy these numbers onto the 2024 sheet your DM gave you.</li><li>Ask your DM about starting equipment${c.ca?' and which spells to pick':''}; the Player's Handbook lists the options.</li><li>Your mini adventure in Practise now uses this hero's skills.</li><li>During play, open <b>At the table</b> to track hit points and roll with one tap.</li></ul><div class="row"><a class="btn p" href="#play" style="display:inline-flex;align-items:center;text-decoration:none">Use at the table</a><button class="btn" id="cpy">Copy as text</button><a class="btn" href="#practice" style="display:inline-flex;align-items:center;text-decoration:none">Try the mini adventure</a><button class="btn" id="reset">Start a new character</button></div><details style="margin-top:10px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">Move to another device or restore a backup</summary><p class="sm">Your hero and notes are saved in this browser only. Copy the backup code and keep it somewhere safe, like your notes app. To restore, paste the code into the box and tap Restore.</p><div class="row"><button class="btn" id="bak">Copy backup code</button></div><textarea id="bakin" rows="3" placeholder="Paste a backup code here" aria-label="Backup code" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="res">Restore</button></div></details><p class="sm mut" id="cpym" role="status"></p></div>`}
+function sheetText(){const H=hero();if(!H)return'';const{c,b,s,m,S}=H;const hp=c.hd+m.CON+(s.hp||0)+(b.f==='Tough'?2:0);
+ return`${H.name} — Level 1 ${s.id} ${c.id} (${b.id})\nHP ${hp} · AC ${ACF[c.id](m)} · Initiative ${sg(m.DEX+(b.f==='Alert'?2:0))} · Speed ${s.spd} ft · Proficiency +2\n`+AB.map(a=>`${a} ${S[a]} (${sg(m[a])})`).join(' · ')+`\nSaves: ${c.sv.map(a=>ABN[a]).join(', ')}\nSkills: ${[...H.prof].join(', ')}\nOrigin feat: ${b.f}\nTool: ${b.t}\nFeatures: ${c.ft.join('; ')}\nSpecies traits: ${s.tr.join('; ')}${C.why?'\nWhy Easthaven: '+C.why:''}`}
+
+$('#build').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.go!=null){const i=+d.go;if(canGo(i)){C.step=i;renderBuild();$('#build').scrollIntoView({block:'start'})}return}
+ if(d.q){const[i,k]=d.q.split(':').map(Number);C.q[i]=k;renderBuild();return}
+ if(d.qc){C.cls=d.qc;C.sk=[];const res=quizResult();if(res.s&&!C.sp)C.sp=res.s;C.step=1;renderBuild();return}
+ if(d.cls){if(C.cls!==d.cls)C.sk=[];C.cls=d.cls;renderBuild();return}
+ if(d.bg){if(C.bg!==d.bg){C.b2=C.b1=null;C.sk=[];C.xs=''}C.bg=d.bg;renderBuild();return}
+ if(d.sp){if(C.sp!==d.sp)C.xs='';C.sp=d.sp;renderBuild();return}
+ if(d.bm){C.bm=d.bm;renderBuild();return}
+ if(d.sk){const i=C.sk.indexOf(d.sk);i>=0?C.sk.splice(i,1):C.sk.push(d.sk);if(C.xs===d.sk)C.xs='';renderBuild();return}
+ if(d.pr){C.why=d.pr;renderBuild();return}
+ if(t.id==='sugg'){const c=cls();if(!c)return;const v=[15,14,13,12,10,8];C.as={};c.o.forEach((a,i)=>C.as[a]=v[i]);const b=bg();if(b&&C.bm==='21'){const ord=c.o.filter(a=>b.ab.includes(a));C.b2=ord[0];C.b1=ord[1]}renderBuild();return}
+ if(t.id==='clr'){C.as={};renderBuild();return}
+ if(t.id==='cpy'){const txt=sheetText();const fail=()=>$('#cpym').textContent='Copy was blocked here. Select the details above to copy them instead.';try{navigator.clipboard.writeText(txt).then(()=>$('#cpym').textContent='Copied. Paste it into notes or a message.',fail)}catch(err){fail()}return}
+ if(t.id==='bak'){const txt=JSON.stringify({v:1,C,G});const show=()=>{const ta=$('#bakin');ta.value=txt;ta.closest('details').open=true;$('#cpym').textContent=`Copy was blocked here. The code is in the box: select all of it and copy it.`};try{navigator.clipboard.writeText(txt).then(()=>$('#cpym').textContent=`Backup code copied. Paste it somewhere safe.`,show)}catch(err){show()}return}
+ if(t.id==='res'){try{const d=JSON.parse($('#bakin').value);if(!d||!d.C)throw 0;C=Object.assign(blank(),d.C);if(d.G){G=Object.assign(blankG(),d.G);G.n=Object.assign(blankG().n,d.G.n||{});saveG()}renderBuild();$('#cpym').textContent=`Backup restored.`}catch(err){$('#cpym').textContent=`That doesn't look like a backup code from this guide.`}return}
+ if(t.id==='reset'){C=blank();renderBuild();return}
+});
+$('#build').addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.as){const a=t.dataset.as,v=t.value?+t.value:null;if(v==null)delete C.as[a];else C.as[a]=v;renderBuild();return}
+ if(t.id==='b2'){C.b2=t.value||null;if(C.b1===C.b2)C.b1=null;renderBuild()}
+ if(t.id==='b1'){C.b1=t.value||null;renderBuild()}
+ if(t.id==='xs'){C.xs=t.value;renderBuild()}});
+$('#build').addEventListener('input',e=>{const t=e.target;if(t.id==='nm')C.name=t.value;if(t.id==='lk')C.look=t.value;if(t.id==='wy')C.why=t.value;save()});
+
+/* ---------- PRACTICE ---------- */
+let P={tab:'dice',hist:[],dn:20,cnt:1,mo:0,mode:'n',adv:{node:'start',log:[],flags:{}},rp:0};
+const PT=[['dice','Dice roller'],['adv','Mini adventure'],['fight','Combat tutorial'],['rp','Roleplay prompts']];
+function renderP(){$('#psub').innerHTML=PT.map(([k,l])=>`<button class="btn ${P.tab===k?'p':''}" data-pt="${k}">${l}</button>`).join('');
+ const B=$('#pbody');if(P.tab==='dice')B.innerHTML=diceUI();if(P.tab==='adv')B.innerHTML=advUI();if(P.tab==='fight')B.innerHTML=fightUI();if(P.tab==='rp')B.innerHTML=rpUI()}
+function diceUI(){return`<div class="roller"><div class="card"><h3>Roll anything</h3><div class="dice" style="margin-bottom:12px">${[4,6,8,10,12,20,100].map(n=>`<button class="die ${P.dn===n?'on':''}" data-dn="${n}">d${n}</button>`).join('')}</div><div class="grid" style="grid-template-columns:1fr 1fr"><label>How many<input id="dc" type="number" min="1" max="20" value="${P.cnt}"></label><label>Modifier<input id="dm" type="number" min="-10" max="20" value="${P.mo}"></label></div>${P.dn===20?`<div class="row" style="margin-top:10px">${[['n','Normal'],['a','Advantage'],['d','Disadvantage']].map(([k,l])=>`<button class="btn ${P.mode===k?'on':''}" data-mode="${k}">${l}</button>`).join('')}</div>`:''}<button class="btn p" id="roll" style="margin-top:12px;width:100%;font-size:20px">Roll ${P.cnt}d${P.dn}${P.mo?sg(P.mo):''}</button></div><div class="card"><h3>Results</h3><div class="log">${P.hist.length?P.hist.map((h,i)=>`<div class="${i===0?'why':''}">${h}</div>`).join(''):'<div class="mut">Your rolls appear here, newest first.</div>'}</div></div></div>`}
+function doRoll(){const n=P.dn,c=Math.max(1,Math.min(20,P.cnt||1)),m=P.mo||0;let txt;
+ if(n===20&&c===1&&P.mode!=='n'){const a=r(20),b=r(20),k=P.mode==='a'?Math.max(a,b):Math.min(a,b);txt=`<b>d20 with ${P.mode==='a'?'advantage':'disadvantage'}</b>: ${a} and ${b}, keep ${k}${m?` ${sg(m)}`:''} = <span class="big" style="font-size:28px">${k+m}</span>${k===20?' · natural 20!':k===1?' · natural 1':''}`}
+ else{const rs=Array.from({length:c},()=>r(n));const s=rs.reduce((x,y)=>x+y,0)+m;txt=`<b>${c}d${n}${m?sg(m):''}</b>: [${rs.join(', ')}]${m?` ${sg(m)}`:''} = <span class="big" style="font-size:28px">${s}</span>${n===20&&c===1&&rs[0]===20?' · natural 20!':''}${n===20&&c===1&&rs[0]===1?' · natural 1':''}${n===20&&c>1?' <span class="sm mut">(advantage only works with one d20)</span>':''}`}
+ P.hist.unshift(txt);P.hist=P.hist.slice(0,10);renderP()}
+
+/* --- adventure --- */
+const SAMPLE={name:'Brenna Coldwater',m:{STR:3,DEX:1,CON:2,INT:0,WIS:1,CHA:-1},prof:new Set(['Athletics','Intimidation','Perception','Survival']),sv:['STR','CON']};
+const who=()=>hero()||SAMPLE;
+const ADV={
+start:{t:'Late afternoon in Easthaven. The wind off the frozen lake stings your face, and the smell of smoked fish drifts from every chimney. On the docks, an old fisher named Halla grabs your arm. "My sled dogs bolted onto the ice after some howl. Six of them. If they\'re out there after dark, they\'re dead. Please!"',n:'This is the DM\'s description. Now it\'s your turn to say what you do. There\'s no wrong answer.',c:[{l:'Ask Halla exactly what she heard',ck:['Insight','WIS',10],ok:'ins_ok',no:'ins_no'},{l:'Buy a lantern from the stall first (it costs 5 silver)',go:'lantern'},{l:'Head straight out onto the ice',go:'ice'}]},
+ins_ok:{t:'You watch her closely. Her hands aren\'t shaking from the cold. She\'s scared of something else. "Before the howl," she whispers, "the ice cracked. Loud, like a tree splitting." You now know the ice out there may be thin.',n:'A good result earned you information. The DM rewards that knowledge: you\'ll have advantage on your next check to cross the ice.',f:'adv',c:[{l:'Thank her and head out',go:'ice'}]},
+ins_no:{t:'Halla is too upset to say anything useful. "Just go! Please!" She pushes you towards the lake.',n:'A failed check doesn\'t stop the story. You just don\'t get the bonus. Failing is part of the fun.',c:[{l:'Head out onto the ice',go:'ice'}]},
+lantern:{t:'The stall-keeper, wrapped in three cloaks, hands you a hooded lantern. "Mind the cracks out there." Light will matter as the sun drops.',n:'No roll needed. Buying something simple just happens. Tell the DM and note it on your sheet. Rolls are only for uncertain things.',f:'lamp',c:[{l:'Head out onto the ice',go:'ice'}]},
+ice:{t:'The lake stretches white to the horizon. Paw prints lead out from the shore, but the wind is already smoothing them over with fresh snow.',n:'The DM asks for a Wisdom (Survival) check. Survival covers tracking, finding your way and reading the wild.',c:[{l:'Follow the tracks (Survival check)',ck:['Survival','WIS',12],ok:'floe',no:'lost'}]},
+lost:{t:'The tracks vanish under drifting snow. You wander in circles as the cold seeps through your boots. The DM says: "Make a Constitution saving throw to resist the cold."',n:'This is a saving throw, not a check. You\'re resisting something being done to you. You add your Constitution modifier, plus +2 if your class is proficient in Constitution saves.',c:[{l:'Roll a Constitution saving throw (DC 10)',sv:['CON',10],ok:'lost_ok',no:'lost_no'}]},
+lost_ok:{t:'You grit your teeth against the cold and keep going. Then you hear it: barking, off to your left.',n:'Success on a save often means "nothing bad happens".',c:[{l:'Follow the barking',go:'floe'}]},
+lost_no:{t:'Your fingers go numb and the cold bites deep. You take 2 cold damage. Mark it on your sheet. Then barking cuts through the wind, off to your left.',n:'Failing a save usually means damage or a condition. Your hit points drop, but you\'re still standing.',c:[{l:'Follow the barking',go:'floe'}]},
+floe:{t:'You find them: six shaggy dogs huddled on a slab of ice that has broken free. A five-foot gap of black water separates you. The slab creaks.',n:'Several approaches could work. Each one uses a different skill. Pick whatever your hero would try.',c:[{l:'Leap the gap and lead them back (Athletics)',ck:['Athletics','STR',12],ok:'win',no:'splash'},{l:'Whistle and coax the dogs to jump (Animal Handling)',ck:['Animal Handling','WIS',13],ok:'win',no:'splash2'},{l:'Find a narrower crossing (Perception)',ck:['Perception','WIS',12],ok:'win',no:'splash'}]},
+splash:{t:'Your foot slips, and you plunge knee-deep into freezing water before hauling yourself out. Soaked and shivering, you still get the dogs moving. They bound across after you.',n:'A failed check often means "you succeed, but at a cost". Your DM may use this trick a lot.',c:[{l:'Head back to Easthaven',go:'wolf'}]},
+splash2:{t:'The dogs whine but won\'t jump. In the end you wade into the icy shallows and lift them across one by one. You\'re soaked to the waist, but they\'re safe.',n:'When a plan fails, you can try another. The DM usually just makes it cost something.',c:[{l:'Head back to Easthaven',go:'wolf'}]},
+win:{t:'It works. The dogs scramble to safety, tails wagging, and press against your legs for warmth.',n:'Success. Notice the DC was 12 or 13 here, a "medium-ish" challenge. Most checks in play are DC 10 to 15.',c:[{l:'Head back to Easthaven',go:'wolf'}]},
+wolf:{t:'Halfway home, the dogs freeze and growl. A lean, grey snow wolf steps from the swirling snow, eyes fixed on the smallest pup. That was the howl.',n:'In a real game, the DM would now say "Roll initiative!" and combat begins. Try the combat tutorial to learn how that works. For now, choose how this ends.',c:[{l:'Stand tall and shout it away (Intimidation)',ck:['Intimidation','CHA',12],ok:'end_ok',no:'end_fight'},{l:'Practise the fight in the combat tutorial',go:'end_tut'}]},
+end_ok:{t:'You plant your feet and roar. The wolf hesitates, then slinks into the snow. Not every danger needs a fight. At the dock, Halla weeps with relief. She presses a small bone carving into your hand, a leaping fish, the kind Easthaven is known for. "For luck," she says.',n:'Adventure complete! You used ability checks, a saving throw, advantage and talking instead of fighting: most of what happens in a real session.',end:1},
+end_fight:{t:'The wolf isn\'t impressed. It lowers its head and snarls… Time to fight.',n:'Your words failed, so combat begins. Open the combat tutorial to play it out.',end:1,tut:1},
+end_tut:{t:'You draw your weapon and step between the wolf and the dogs…',n:'Open the combat tutorial to play this fight turn by turn.',end:1,tut:1}};
+function skMod(H,sk,ab){return H.m[ab]+(H.prof.has(sk)?2:0)}
+function advUI(){const A=P.adv,N=ADV[A.node],H=who();
+ return`<div class="card"><p class="sm mut">Playing as <b>${esc(H.name)}</b>${H===SAMPLE?' (a sample fighter; build your own character and the adventure will use your skills)':''}.</p>${A.log.map(l=>`<div class="teach">${l}</div>`).join('')}<p class="story">${N.t}</p><div class="teach"><b>What's happening:</b> ${N.n}</div><div class="row">${N.end?`${N.tut?'<button class="btn p" data-pt="fight">Open the combat tutorial</button>':''}<button class="btn" id="arst">Play again</button>`:N.c.map((c,i)=>`<button class="btn ${i===0?'p':''}" data-ac="${i}">${c.l}${c.ck?` <span class="sm">(${sg(skMod(H,c.ck[0],c.ck[1]))})</span>`:''}${c.sv?` <span class="sm">(${sg(H.m[c.sv[0]]+(H.sv.includes(c.sv[0])?2:0))})</span>`:''}</button>`).join('')}</div></div>`}
+function advChoose(i){const A=P.adv,N=ADV[A.node],c=N.c[i],H=who();A.log=[];
+ if(c.go){A.node=c.go}
+ else{let mod,dc,label;if(c.ck){mod=skMod(H,c.ck[0],c.ck[1]);dc=c.ck[2];label=`${ABN[c.ck[1]]} (${c.ck[0]}) check`}else{mod=H.m[c.sv[0]]+(H.sv.includes(c.sv[0])?2:0);dc=c.sv[1];label=`${ABN[c.sv[0]]} saving throw`}
+  const useAdv=A.flags.adv&&c.ck&&A.node==='ice';const a=r(20),b=r(20),k=useAdv?Math.max(a,b):a,tot=k+mod,ok=tot>=dc;
+  if(useAdv)A.flags.adv=false;
+  A.log.push(`<b>${label}, DC ${dc}:</b> rolled ${useAdv?`${a} and ${b} with advantage, keep ${k}`:k} ${sg(mod)} = <b>${tot}</b>. ${ok?'<b style="color:var(--ok)">Success.</b>':'<b style="color:var(--acc)">Failure.</b>'}`);
+  A.node=ok?c.ok:c.no}
+ const n=ADV[A.node];if(n.f)A.flags[n.f]=true;
+ if(A.node==='ice'&&A.flags.lamp&&!A.flags.lampTold){A.flags.lampTold=1;A.log.push('Your lantern cuts through the gloom. The DM might give you a small edge later, since the right gear matters.')}
+ renderP()}
+
+/* --- combat --- */
+const HERO={name:'Brenna',hp:12,ac:16,atk:5,dmg:[1,8,3],ini:1};
+const WOLF={hp:11,ac:13,atk:4,dmg:[2,4,2],ini:2};
+const newT=()=>({ph:'start',hp:12,w:11,sw:2,rd:1,act:false,ba:false,dodge:false,log:[],ds:[0,0]});
+let T=newT();
+const rd=(n,s)=>Array.from({length:n},()=>r(s));
+function L(t,why){T.log.unshift(why?`<div class="why">${t}<br><span class="sm mut">${why}</span></div>`:`<div>${t}</div>`)}
+function fightUI(){const hpP=Math.max(0,T.hp)/12*100,wP=Math.max(0,T.w)/11*100;let btns='';
+ if(T.ph==='start')btns=`<button class="btn p" data-f="init">Roll initiative</button>`;
+ if(T.ph==='hero')btns=`<button class="btn p" data-f="atk" ${T.act?'disabled':''}>Attack with longsword (Action)</button><button class="btn" data-f="dodge" ${T.act?'disabled':''}>Dodge (Action)</button><button class="btn" data-f="sw" ${T.ba||!T.sw||T.hp>=12?'disabled':''}>Second Wind (Bonus action, ${T.sw} left)</button><button class="btn" data-f="end">End turn</button>`;
+ if(T.ph==='dying')btns=`<button class="btn p" data-f="ds">Roll a death saving throw</button>`;
+ if(T.ph==='over')btns=`<button class="btn p" data-f="again">Fight again</button>`;
+ return`<p class="mut">You play <b>Brenna Coldwater</b>, a ready-made level 1 fighter, so you can learn the flow without worrying about your own numbers. A hungry snow wolf blocks the path back to Easthaven.</p>
+<div class="fight"><div class="card"><h3>Brenna (you)</h3><div class="hp"><i style="width:${hpP}%"></i></div><div class="sm">HP ${Math.max(0,T.hp)}/12 · AC 16 · Longsword +5, 1d8+3</div>${T.ph==='hero'?`<div class="ecn"><span class="${T.act?'u':''}">Action</span><span class="${T.ba?'u':''}">Bonus action</span><span>Movement 30 ft</span></div>`:''}${T.ph==='dying'?`<div class="sm">Death saves: ${T.ds[0]} successes, ${T.ds[1]} failures</div>`:''}</div>
+<div class="card"><h3>Snow wolf</h3><div class="hp"><i style="width:${wP}%"></i></div><div class="sm">HP ${Math.max(0,T.w)}/11 · AC 13 · Bite +4, 2d4+2 <span class="mut">(simplified)</span></div>${T.dodge?'<div class="ecn"><span>You are Dodging: its attacks have disadvantage</span></div>':''}</div></div>
+<div class="row" style="margin:14px 0">${btns}</div>
+<div class="card"><h3>Combat log</h3><div class="log">${T.log.join('')||'<div class="mut">Combat starts with initiative: everyone rolls a d20 plus their Dexterity modifier to set the turn order.</div>'}</div></div>`}
+function wolfTurn(){L('<b>The wolf\'s turn.</b>');
+ const a=r(20),b=r(20),k=T.dodge?Math.min(a,b):a,tot=k+4;
+ if(k===20||tot>=16){const ds=rd(k===20?4:2,4),dm=ds.reduce((x,y)=>x+y,0)+2;T.hp-=dm;L(`Wolf bites: rolled ${T.dodge?`${a} and ${b}, keeps the lower ${k}`:k} +4 = ${tot} vs your AC 16. ${k===20?'<b>Critical hit!</b>':'Hit.'} ${dm} damage [${ds.join(', ')}] +2.`,k===20?'A natural 20 doubles the damage dice.':'Monsters attack exactly like you do: d20 + bonus against your Armor Class.')}
+ else L(`Wolf bites: rolled ${T.dodge?`${a} and ${b}, keeps the lower ${k}`:k} +4 = ${tot} vs your AC 16. Miss!`,T.dodge?'Dodging gave the wolf disadvantage: it rolled twice and kept the lower.':'Your armour turned the bite aside. A high AC is why fighters can stand in front.');
+ T.dodge=false;
+ if(T.hp<=0){T.hp=0;T.ph='dying';L('<b>You drop to 0 hit points and fall unconscious.</b>','You don\'t die straight away. At the start of each of your turns you roll a death saving throw: 10 or higher is a success, 9 or lower a failure. Three successes and you stabilise; three failures and you die. In a real game, a friend could heal you.');return}
+ T.rd++;T.ph='hero';T.act=T.ba=false;L(`<b>Round ${T.rd}: your turn.</b>`,'Each turn you get one action, one bonus action (if a feature gives you one) and your movement.')}
+function fightAct(f){
+ if(f==='again'){T=newT();renderP();return}
+ if(f==='init'){const h=r(20),w=r(20);const hi=h+1,wi=w+2;L(`Initiative: you rolled ${h} +1 = <b>${hi}</b>; the wolf rolled ${w} +2 = <b>${wi}</b>.`,'Highest goes first. Ties usually go to the player, at the DM\'s call.');
+  if(hi>=wi){T.ph='hero';L('<b>Round 1: your turn.</b>','You have an Action, a Bonus Action and 30 feet of movement. You\'re already next to the wolf, so no need to move.')}else{L('The wolf is faster and acts first.');wolfTurn()}renderP();return}
+ if(f==='atk'){T.act=true;const k=r(20),tot=k+5;
+  if(k===1){L(`Attack: rolled a natural 1. Automatic miss.`,'A natural 1 on an attack always misses, whatever your bonus.')}
+  else if(k===20||tot>=13){const ds=rd(k===20?2:1,8),dm=ds.reduce((x,y)=>x+y,0)+3;T.w-=dm;L(`Attack: rolled ${k} +5 = ${tot} vs the wolf's AC 13. ${k===20?'<b>Critical hit!</b>':'Hit!'} Damage: [${ds.join(', ')}] +3 = <b>${dm}</b>.`,k===20?'A natural 20: roll the damage dice twice, but add your modifier once.':'Meet or beat the AC to hit, then roll damage: the weapon die plus your Strength modifier.')}
+  else L(`Attack: rolled ${k} +5 = ${tot} vs the wolf's AC 13. Miss.`,'Misses happen often. Fighters usually hit about two times in three against foes like this.');
+  if(T.w<=0){T.ph='over';L('<b>The wolf collapses into the snow. You win!</b>','When a monster hits 0 HP, it\'s defeated. The DM describes how.')}
+  else if(T.w<=3){T.ph='over';L('<b>Badly hurt, the wolf yelps and flees into the blizzard. You win!</b>','Monsters don\'t always fight to the death. Many flee when it goes badly.')}
+  renderP();return}
+ if(f==='dodge'){T.act=true;T.dodge=true;L('You take the Dodge action, raising your guard.','Until your next turn, attacks against you have disadvantage. A good choice when you\'re hurt.');renderP();return}
+ if(f==='sw'){T.ba=true;T.sw--;const h=r(10),g=Math.min(12-T.hp,h+1);T.hp+=g;L(`Second Wind: rolled ${h} +1 = you regain ${g} HP.`,'A bonus action is a quick extra thing, only if a feature gives you one. You can use it as well as your action.');renderP();return}
+ if(f==='end'){if(!T.act)L('You end your turn without using your action.','You can always choose to do less, but usually you\'ll want to use your action.');wolfTurn();renderP();return}
+ if(f==='ds'){const k=r(20);
+  if(k===20){T.hp=1;T.ph='over';L('Death save: natural 20! You regain 1 hit point and stagger up. The wolf, bloodied and wary, slinks away. You survived!','A natural 20 on a death save wakes you with 1 HP.')}
+  else{if(k===1)T.ds[1]+=2;else if(k>=10)T.ds[0]++;else T.ds[1]++;L(`Death save: rolled ${k}. ${k===1?'A natural 1 counts as two failures.':k>=10?'Success.':'Failure.'} (${T.ds[0]} successes, ${T.ds[1]} failures)`);
+   if(T.ds[0]>=3){T.ph='over';L('<b>Three successes: you\'re stable.</b> You stay unconscious, but you won\'t die. Halla\'s dogs bark until help arrives and drags you home.','Stable means no more death saves. You wake after 1d4 hours, or sooner if healed.')}
+   else if(T.ds[1]>=3){T.ph='over';L('<b>Three failures.</b> In a real game, your hero would die here. In this tutorial, the sled dogs drag you to safety.','This is why parties heal each other and why Dodge and retreating are good options.')}}
+  renderP();return}}
+
+/* --- roleplay --- */
+const RP=[
+['A fishmonger on the Easthaven dock','"Knucklehead trout, fresh this morning! You look like you\'ve never seen a fish before, stranger."','Haggle for a fish, or ask what rumours she\'s heard about the call for help.','"Never seen one this ugly, that\'s for sure. Two coppers, and tell me what folk are saying about the mountains."'],
+['A bone carver at his workbench','"Careful with that. It took me a month to carve. You buying, or just dripping snow on my floor?"','Show your hero\'s personality: curious, rude, charming?','"A month? It\'s beautiful. My grandmother would\'ve loved this. What do you want for it?"'],
+['A suspicious town guard','"Lot of strangers in town this week. What\'s your business in Easthaven?"','Do you tell the truth, a half-truth, or a lie? Each could lead to a different roll.','"Same as everyone, friend. Heard there\'s a town in trouble, and I\'d like to help. Can you point me to whoever\'s in charge?"'],
+['A fellow adventurer at the inn','"You answering the call too? I\'m not sure I trust half the sell-swords in this room."','Introduce your hero to another player character. Say your name and one memorable thing.','"Name\'s Sigrid. I don\'t trust them either, which is why I\'m sitting near the door."'],
+['A child selling carved fish charms','"One copper for good luck! You\'ll need it where you\'re going. Everyone says the mountains are cursed."','How does your hero treat someone with nothing to offer?','"Cursed, eh? Then I\'d better buy two. Here, keep the change."'],
+['A grizzled innkeeper','"Rooms are five silver a night, and that\'s for the cold ones. Warm ones by the hearth cost more."','Ask a question that tells you about the world. NPCs often know more than they say.','"I\'ll take a cold one. Tell me, how long has this town in the mountains been asking for help?"'],
+['A frightened traveller just in from the south','"Don\'t go up into the Spine. I\'ve seen things on that road… I won\'t speak of them."','Try to reassure them, or press them for details. This is a natural spot for an Insight or Persuasion check.','"You\'re safe here. Sit, have something hot. When you\'re ready, tell me what you saw. It might save my life."'],
+['Your party, around the campfire','The DM says: "The night is long and the fire crackles. Anyone want to share something?"','Reveal one small thing about your hero\'s past. Quiet moments are where characters come alive.','"I\'ve never told anyone this, but I didn\'t come north for the coin. I came to find my brother."']];
+function rpUI(){const p=RP[P.rp];return`<div class="grid"><div class="card rp" style="grid-column:1/-1"><span class="tag">Scene ${P.rp+1} of ${RP.length}</span><h3 style="margin-top:8px">${p[0]}</h3><blockquote>${p[1]}</blockquote><p><b>Your challenge:</b> ${p[2]}</p><details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">Show an example reply</summary><p>${p[3]}</p></details><div class="row" style="margin-top:10px"><button class="btn p" data-rp="1">Next scene</button><button class="btn" data-rp="r">Random scene</button></div></div>
+<div class="card"><h3>"I" or "my character"?</h3>Both are fine. "I tell the guard…" and "Sigrid tells the guard…" work equally well. Use whichever feels comfortable.</div>
+<div class="card"><h3>No voices required</h3>You don't need to act or do accents. Describing what you say ("I try to calm him down") is roleplay too.</div>
+<div class="card"><h3>Think like your hero</h3>Ask yourself "what would they do?", not "what's the best move?". Flaws and mistakes make great stories.</div>
+<div class="card"><h3>Practise aloud</h3>Read the scene, then say your reply out loud. It feels odd at first and gets easy quickly.</div></div>`}
+
+$('#practice').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.pt){P.tab=d.pt;renderP();return}
+ if(d.dn){P.dn=+d.dn;if(P.dn!==20)P.mode='n';renderP();return}
+ if(d.mode){P.mode=d.mode;renderP();return}
+ if(t.id==='roll'){doRoll();return}
+ if(d.ac!=null){advChoose(+d.ac);return}
+ if(t.id==='arst'){P.adv={node:'start',log:[],flags:{}};renderP();return}
+ if(d.f){fightAct(d.f);return}
+ if(d.rp){P.rp=d.rp==='r'?(P.rp+1+Math.floor(Math.random()*(RP.length-1)))%RP.length:(P.rp+1)%RP.length;renderP();return}});
+$('#practice').addEventListener('change',e=>{const t=e.target;if(t.id==='dc'){P.cnt=Math.max(1,Math.min(20,+t.value||1));renderP()}if(t.id==='dm'){P.mo=+t.value||0;renderP()}});
+
+/* ---------- REFERENCE ---------- */
+const REF=[
+['Your turn','Movement','Move up to your speed (usually 30 ft). You can split it before and after your action.'],
+['Your turn','Action','One per turn: Attack, Dash, Disengage, Dodge, Help, Hide, Influence, Magic, Ready, Search, Study or Utilize.'],
+['Your turn','Bonus action','Only if a feature or spell gives you one, like Second Wind or Rage. One per turn.'],
+['Your turn','Reaction','One per round, used even on others\' turns, such as an opportunity attack when an enemy leaves your reach.'],
+['Your turn','Free interaction','Draw a weapon, open a door, or pick something up, once per turn as part of moving or acting.'],
+['Actions','Attack','Make an attack with a weapon or an unarmed strike.'],
+['Actions','Dash','Gain extra movement equal to your speed this turn.'],
+['Actions','Disengage','Your movement doesn\'t provoke opportunity attacks this turn.'],
+['Actions','Dodge','Until your next turn, attacks against you have disadvantage and you have advantage on Dexterity saves.'],
+['Actions','Help','Give an ally advantage on their next check with a skill you\'re proficient in, or on their next attack against an enemy within 5 ft of you.'],
+['Actions','Hide','Dexterity (Stealth) check, DC 15, while out of sight behind cover or in heavy obscurement.'],
+['Actions','Influence','A Charisma or Wisdom check to change a creature\'s attitude: persuade, deceive, intimidate, perform or calm an animal.'],
+['Actions','Magic','Cast a spell, use a magic item, or use a magical feature.'],
+['Actions','Ready','Pick an action and a trigger ("if it comes through the door, I attack"). It happens as your reaction.'],
+['Actions','Search','A Wisdom check (Insight, Medicine, Perception or Survival) to notice or discern something.'],
+['Actions','Study','An Intelligence check (Arcana, History, Investigation, Nature or Religion) to recall or work something out.'],
+['Actions','Utilize','Use a non-magical object, such as lighting a lantern or pulling a lever.'],
+['Conditions','Blinded','You can\'t see. Attacks against you have advantage; your attacks have disadvantage.'],
+['Conditions','Charmed','You can\'t attack the charmer, and they have advantage on social checks against you.'],
+['Conditions','Deafened','You can\'t hear and automatically fail checks that need hearing.'],
+['Conditions','Exhaustion','Levels 1 to 6. Each level gives −2 to all d20 tests and −5 ft speed. Level 6 is death. A long rest removes one level.'],
+['Conditions','Frightened','Disadvantage on checks and attacks while you can see the source. You can\'t willingly move closer to it.'],
+['Conditions','Grappled','Your speed is 0, and you have disadvantage attacking anyone but the grappler.'],
+['Conditions','Incapacitated','No actions, bonus actions or reactions. You can\'t speak, and concentration breaks.'],
+['Conditions','Invisible','Advantage on initiative. Attacks against you have disadvantage; yours have advantage.'],
+['Conditions','Paralyzed','Incapacitated, speed 0, fail Strength and Dexterity saves. Attacks against you have advantage, and hits from within 5 ft are critical.'],
+['Conditions','Petrified','Turned to stone: incapacitated, resistant to all damage, fail Strength and Dexterity saves.'],
+['Conditions','Poisoned','Disadvantage on attack rolls and ability checks.'],
+['Conditions','Prone','You can crawl or spend half your speed to stand. Your attacks have disadvantage. Attacks within 5 ft have advantage against you; farther ones have disadvantage.'],
+['Conditions','Restrained','Speed 0. Attacks against you have advantage; yours, and your Dexterity saves, have disadvantage.'],
+['Conditions','Stunned','Incapacitated, fail Strength and Dexterity saves, and attacks against you have advantage.'],
+['Conditions','Unconscious','Incapacitated and prone, you drop what you hold, fail Strength and Dexterity saves. Hits from within 5 ft are critical.'],
+['Rolls','Difficulty Classes','Very easy 5 · Easy 10 · Medium 15 · Hard 20 · Very hard 25 · Nearly impossible 30.'],
+['Rolls','Advantage and disadvantage','Roll two d20s and keep the higher (advantage) or lower (disadvantage). If you have both, they cancel out.'],
+['Rolls','Critical hits','A natural 20 on an attack always hits and doubles the damage dice. A natural 1 always misses.'],
+['Rolls','Cover','Half cover: +2 AC and Dex saves. Three-quarters: +5. Total cover: can\'t be targeted directly.'],
+['Rolls','Heroic Inspiration','Spend it to reroll any one die, then use the new roll. You can only hold one at a time.'],
+['Health','Death saving throws','At 0 HP, roll a d20 each turn: 10+ is a success, 9 or lower a failure. Three successes: stable. Three failures: death. Natural 1 = two failures; natural 20 = wake with 1 HP. Taking damage while at 0 HP counts as a failure.'],
+['Health','Short rest','1 hour of rest. Spend Hit Point Dice: roll each and add your Constitution modifier to heal.'],
+['Health','Long rest','8 hours, mostly sleep. Regain all hit points and all spent Hit Point Dice, and reduce Exhaustion by 1. Once per 24 hours.'],
+['Health','Temporary hit points','A buffer lost first. They don\'t stack: keep whichever amount is higher.'],
+...SKN.map(k=>['Skills',k,`Uses ${ABN[SK[k]]}. ${({Acrobatics:'Keeping balance, tumbling, staying upright on ice.','Animal Handling':'Calming or controlling animals: sled dogs, horses, mounts.',Arcana:'Knowing spells, magic items and planes.',Athletics:'Climbing, jumping, swimming, grappling.',Deception:'Lying convincingly.',History:'Recalling past events, kingdoms and wars.',Insight:'Reading someone\'s true intentions.',Intimidation:'Scaring or pressuring someone.',Investigation:'Finding clues and working things out.',Medicine:'Stabilising the dying and diagnosing illness.',Nature:'Knowing terrain, weather, plants and beasts.',Perception:'Spotting, hearing or noticing things.',Performance:'Entertaining with music, dance or storytelling.',Persuasion:'Convincing people with honesty and charm.',Religion:'Knowing gods, rites and holy symbols.','Sleight of Hand':'Pickpocketing and quick hand tricks.',Stealth:'Moving quietly and hiding.',Survival:'Tracking, finding shelter, avoiding hazards.'})[k]}`])];
+let RF='All';
+const RG=['All',...new Set(REF.map(x=>x[0]))];
+function renderRef(){const q=$('#rq').value.trim().toLowerCase();
+ $('#rchips').innerHTML=RG.map(g=>`<button class="btn ${RF===g?'p':''}" data-rg="${g}">${g}</button>`).join('');
+ const L=REF.filter(x=>(RF==='All'||x[0]===RF)&&(!q||(x[1]+' '+x[2]).toLowerCase().includes(q)));
+ $('#rlist').innerHTML=L.length?L.map(x=>`<div class="card"><span class="tag">${x[0]}</span><h3>${x[1]}</h3><div>${x[2]}</div></div>`).join(''):'<p class="mut">Nothing matches. Try another word, or ask your DM.</p>'}
+$('#rq').addEventListener('input',renderRef);
+$('#rchips').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(b){RF=b.dataset.rg;renderRef()}});
+
+/* ---------- AT THE TABLE ---------- */
+const blankG=()=>({k:'',hp:0,tmp:0,ds:[0,0],insp:false,cond:[],hd:1,slots:0,res:0,mode:'n',turn:[],last:[],nat:0,n:{npc:'',quest:'',loot:'',log:''}});
+let G=blankG();
+try{const s=JSON.parse(localStorage.getItem('iwd-play-v1')||'null');if(s){G=Object.assign(blankG(),s);G.n=Object.assign(blankG().n,s.n||{})}}catch(e){}
+const saveG=()=>{try{localStorage.setItem('iwd-play-v1',JSON.stringify(G))}catch(e){}};
+const maxHP=H=>Math.max(1,H.c.hd+H.m.CON+(H.s.hp||0)+(H.b.f==='Tough'?2:0));
+const slotMax=H=>H.c.ca?(H.c.id==='Warlock'?1:2):0;
+const RES={Barbarian:()=>['Rage',2,'One use back on a short rest, all on a long rest.'],Fighter:()=>['Second Wind',2,'One use back on a short rest, all on a long rest.'],Bard:H=>['Bardic Inspiration',Math.max(1,H.m.CHA),'All uses back on a long rest.'],Paladin:()=>['Lay On Hands pool (HP)',5,'Refills on a long rest.']};
+const resOf=H=>RES[H.c.id]?RES[H.c.id](H):null;
+const COND=['Blinded','Charmed','Deafened','Exhaustion','Frightened','Grappled','Incapacitated','Invisible','Paralyzed','Petrified','Poisoned','Prone','Restrained','Stunned','Unconscious'];
+const WARN={Blinded:'a',Exhaustion:'acsi',Frightened:'ac',Grappled:'a',Invisible:'ai',Paralyzed:'s',Petrified:'s',Poisoned:'ac',Prone:'a',Restrained:'as',Stunned:'s',Unconscious:'s'};
+const TU=[['m','Move','Up to your speed. You can split it before and after your action.'],['a','Action','Attack, Dash, Dodge, Help, Hide, Magic and more.'],['b','Bonus action','Only if a feature or spell gives you one.'],['r','Reaction','One per round, even on someone else\'s turn.']];
+const NT=[['npc','People we met','Name, where you met them, what they want'],['quest','Quests and leads','What you have been asked to do, and clues'],['loot','Money and items','Coins, gear and anything strange you found'],['log','Session notes','What happened tonight, in a few lines']];
+const condTxt=c=>(REF.find(x=>x[0]==='Conditions'&&x[1]===c)||[])[2]||'';
+const pip=(n,f)=>`<span class="pips">${Array.from({length:n},(_,i)=>`<i class="${i<f?'f':''}"></i>`).join('')}</span>`;
+let toastT;
+function toast(h){const t=$('#toast');t.innerHTML=h;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),4500)}
+function gLog(s){G.last.unshift(s);G.last=G.last.slice(0,8);toast(s);saveG();renderPlay()}
+function gRoll(l,mod,kind){const a=r(20),b=r(20),m=G.mode,k=m==='a'?Math.max(a,b):m==='d'?Math.min(a,b):a;G.nat=kind==='a'?k:0;G.mode='n';const w=G.cond.filter(c=>WARN[c]&&[...kind].some(x=>WARN[c].includes(x)));
+ gLog(`<b>${l}</b>: ${m==='n'?`rolled ${k}`:`rolled ${a} and ${b} with ${m==='a'?'advantage':'disadvantage'}, keep ${k}`} ${sg(mod)} = <span class="big" style="font-size:28px">${k+mod}</span>${k===20?' · <b>natural 20!</b>':k===1?' · natural 1':''}${w.length?`<br><span class="sm">Remember: you're ${w.join(' and ')}. See Conditions.</span>`:''}`)}
+function gDmg(H){const[n,s]=H.c.atk[1].split('d').map(Number),am=H.m[H.c.atk[2]],cr=G.nat===20,ds=rd(cr?n*2:n,s),tot=Math.max(0,ds.reduce((x,y)=>x+y,0)+am);G.nat=0;
+ gLog(`<b>${H.c.atk[0]} damage${cr?', critical hit':''}</b>: [${ds.join(', ')}] ${sg(am)} = <span class="big" style="font-size:28px">${tot}</span>${H.c.id==='Rogue'?`<br><span class="sm">If Sneak Attack applies, add ${cr?r(6)+r(6):r(6)} more.</span>`:''}${H.c.id==='Barbarian'?'<br><span class="sm">Raging? Add 2.</span>':''}`)}
+const CLT={Barbarian:`Use your bonus action to Rage at the start of a fight. You deal extra damage and take half damage from weapons.`,Fighter:`Second Wind is a bonus action that heals you. Use it when you're hurt, not at full health.`,Rogue:`Sneak Attack adds 1d6 damage once per turn when you have advantage, or when an ally is next to your target.`,Paladin:`Lay On Hands heals someone you touch as a bonus action. It can save a fallen friend.`,Ranger:`Cast Hunter's Mark on your target with a bonus action to add 1d6 to your hits.`,Monk:`After you attack, use your bonus action for an extra unarmed strike.`,Bard:`Use your bonus action to give an ally Bardic Inspiration, a bonus die for when they fail a roll.`,Cleric:`You're often the healer. Watch everyone's hit points, not just your own.`,Druid:`Your cantrips cost nothing. Save spell slots for healing or a big moment.`,Sorcerer:`Stay behind the front line. Cantrips cost nothing, so save spell slots for big moments.`,Wizard:`Stay behind the front line. Cantrips cost nothing, so save spell slots for big moments.`,Warlock:`Your Pact Magic slot comes back on a short rest, so use it, then ask the party for a short rest.`};
+const BA={Barbarian:`Rage, if you haven't yet this fight.`,Fighter:`Second Wind, if you're hurt.`,Monk:`An extra unarmed strike.`,Paladin:`Lay On Hands to heal someone you touch.`,Ranger:`Hunter's Mark on your target, if it isn't up yet.`,Bard:`Bardic Inspiration for an ally.`};
+const best=(H,l)=>l.map(k=>[k,H.m[SK[k]]+(H.prof.has(k)?2:0)]).sort((a,b)=>b[1]-a[1])[0];
+const RBG=(l,m,k)=>`<button class="btn" data-rl="${l}" data-md="${m}" data-kd="${k}">Roll ${l} ${sg(m)}</button>`;
+const SIT=[
+['roll','The DM asks for a roll',H=>[`Listen for the ability and skill, like "Wisdom (Perception)". If the DM says "saving throw", it's a save instead.`,`Find it under <b>Tap to roll</b> below: skills for checks, saving throws for saves. Your bonus is already added.`,`If the DM says you have advantage or disadvantage, tap that first.`,`Say your total out loud, like "I got 14". The DM keeps the target number secret and tells you what happens.`,`On a check or save, a natural 20 or 1 isn't an automatic success or failure. That only applies to attack rolls.`,...(G.insp?[`Rolled badly? You have Heroic Inspiration, so you can reroll once.`]:[])]],
+['init','Combat starts',H=>[`The DM says "Roll initiative!" ${H?RBG('Initiative',H.m.DEX+(H.b.f==='Alert'?2:0),'ci'):'Roll a d20 and add your Dexterity modifier.'} Tell the DM your total.`,`The DM sets the turn order. Remember who goes just before you, so you're ready.`,`While others take their turns, plan yours. Who's the biggest threat? Who needs help?`,...(H?[`<b>${H.c.id} tip:</b> ${CLT[H.c.id]}`]:[])]],
+['turn','My turn in a fight',H=>[`Tap <b>Start a new turn</b> on the checklist below.`,`<b>Move</b> up to ${H?H.s.spd:30} feet. You can move, act, then keep moving.`,`<b>Action:</b> usually Attack. ${H?RBG(H.c.atk[0]+' attack',H.m[H.c.atk[2]]+2,'a')+' If it hits, tap the damage button under Tap to roll.':''} Hurt? Dodge instead. A friend down? Help or heal them.`,`<b>Bonus action:</b> ${H&&BA[H.c.id]?BA[H.c.id]:'Usually nothing at level 1, unless a spell you know says "bonus action".'}`,`Say "That's my turn" so the next person can go.`]],
+['hit','Something attacks me',H=>[`You don't roll. The DM rolls against your Armor Class${H?` (<b>${ACF[H.c.id](H.m)}</b>)`:''}.`,`If it hits, the DM tells you the damage. Type it in <b>Hit points</b> and tap Take damage.`,`For a spell or a breath attack, the DM may ask for a saving throw instead. Roll it under Saving throws.`,`If an enemy walks away from you, you can use your reaction to attack it once. That's an opportunity attack.`]],
+['talk','Talking to someone',H=>{const b=H&&best(H,['Persuasion','Deception','Intimidation','Insight']);return[`Say what your hero says, or describe it: "I try to calm her down." Both count.`,`The DM may ask for a roll: <b>Persuasion</b> for honest charm, <b>Deception</b> for lies, <b>Intimidation</b> for threats, <b>Insight</b> to tell whether they're lying.`,...(b?[`Your best social skill: ${RBG(b[0],b[1],'c')}`]:[]),`Ask questions. Townsfolk are where clues come from. Write names in Session notes.`]}],
+['look','Exploring, or stuck',H=>[`Ask the DM: "What do I see?" or "What's around us?"`,`Anything the DM describes in detail is often a hint. Say "I take a closer look at that."`,...(H?[`To notice things, the DM usually asks for ${RBG('Perception',best(H,['Perception'])[1],'c')} To search carefully: ${RBG('Investigation',best(H,['Investigation'])[1],'c')}`]:[]),`In Icewind Dale, ask about the weather, shelter and the safest route. The cold is a real danger.`,`Still stuck? Ask the other players what they think. Deciding together is part of the game.`]],
+['hurt','I am hurt',H=>{const hl={Fighter:'Use Second Wind (bonus action) to heal yourself.',Paladin:'Use Lay On Hands (bonus action) on yourself.',Cleric:'Cast a healing spell if you prepared one.',Druid:'Cast a healing spell if you prepared one.',Bard:'Cast a healing spell if you prepared one.'}[H&&H.c.id];return[`Below half your hit points? Step back behind your friends, or take the Dodge action.`,...(hl?[hl]:[]),`Ask your party's healer for help. Drinking a healing potion takes a bonus action.`,`At 0 HP you fall unconscious and roll death saves. Your friends can still save you.`,`After the fight, ask the party for a short rest so you can spend your Hit Point Die.`]}],
+['rest','We stop to rest',H=>[`<b>Short rest:</b> 1 hour, and you can spend Hit Point Dice to heal. <b>Long rest:</b> 8 hours, mostly sleep, and it restores almost everything.`,`The DM decides whether it's safe to rest. Ask before you assume.`,`Tap Short rest or Long rest under Resources, so this page matches.`,`In the cold north, ask about a fire, shelter, and who keeps watch.`]]];
+function coach(H){const s=SIT.find(x=>x[0]===G.sit);return`<div class="card coach"><h3>What's happening right now?</h3><p class="sm mut">Tap whatever is going on at the table for step-by-step help. Tap it again to close it.</p><div class="chips">${SIT.map(([k,l])=>`<button class="btn ${G.sit===k?'p':''}" data-sit="${k}" aria-pressed="${G.sit===k}">${l}</button>`).join('')}</div>${s?`<ol>${s[2](H).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}</div>`}
+function headsUp(H){if(!H)return'';const mx=maxHP(H),rs=resOf(H),sm=slotMax(H),a=[];
+ if(G.hp===0)a.push(`You're at 0 HP. Roll a death save at the start of each of your turns.`);
+ else if(G.hp<=mx/2)a.push(`You're below half your hit points. Play it safe: Dodge, step back, or heal.`);
+ if(G.mode!=='n')a.push(`Your next roll has ${G.mode==='a'?'advantage':'disadvantage'}.`);
+ if(G.cond.length)a.push(`You're ${G.cond.join(' and ')}. See Conditions for what that does.`);
+ if(G.insp)a.push(`You have Heroic Inspiration. After a bad roll, you can reroll once.`);
+ if(sm&&!G.slots)a.push(`No spell slots left. Cantrips still work. Slots come back on a ${H.c.id==='Warlock'?'short or ':''}long rest.`);
+ if(rs&&!G.res)a.push(`No ${rs[0]} left. ${rs[2]}`);
+ a.push(`<b>${H.c.id} reminder:</b> ${CLT[H.c.id]}`);
+ return`<div class="card heads"><h3>Heads up</h3>${a.map(x=>`<div class="tip">${x}</div>`).join('')}</div>`}
+function renderPath(){const el=$('#path');if(!el)return;const H=hero(),nx=H?'practice':'build';
+ const PS=[['basics','Learn the basics','Read this page. About 10 minutes.'],['build','Build your hero',H?`Done: ${esc(H.name)}, ${H.s.id} ${H.c.id}`:'Seven short steps, with a quiz to help you choose.'],['practice','Practise','A mini adventure, a practice fight and roleplay.'],['play','Play at the table','Open this during your session for help with every roll.']];
+ el.innerHTML=`<h3>Your path</h3><div class="path">${PS.map(([k,l,d],i)=>{const st=k==='build'&&H?'done':k===nx?'now':'';return`<a href="#${k}" class="${st}"><span class="st">${st==='done'?'Done':st==='now'?'Next step':'Step '+(i+1)}</span><b>${i+1}. ${l}</b><span class="sm mut">${d}</span></a>`}).join('')}</div>`}
+function renderPlay(){const B=$('#pl'),H=hero();if(!B)return;let h='';
+ if(H){const key=[H.c.id,H.s.id,H.b.id,H.m.CON].join('|');if(G.k!==key){G.k=key;G.hp=maxHP(H);G.tmp=0;G.ds=[0,0];G.hd=1;G.slots=slotMax(H);const rs=resOf(H);G.res=rs?rs[1]:0;saveG()}}
+ else h+=`<div class="card" style="border:2px solid var(--acc);margin-bottom:14px"><h3>Build your hero first</h3><p>Once your character is finished, this page fills in your hit points, attacks and skills so you can roll any of them with one tap. The turn checklist, conditions and notes below work already.</p><a class="btn p" href="#build" style="display:inline-flex;align-items:center;text-decoration:none">Build my character</a></div>`;
+ h+=headsUp(H)+coach(H)+'<div class="pgrid">';
+ if(H){const mx=maxHP(H),rs=resOf(H),sm=slotMax(H),am=H.m[H.c.atk[2]],dsDone=G.ds[0]>=3||G.ds[1]>=3,ini=H.m.DEX+(H.b.f==='Alert'?2:0);
+  const RB=(l,m,k,x='')=>`<button class="btn ${x}" data-rl="${l}" data-md="${m}" data-kd="${k}"><span>${l}</span><b>${sg(m)}</b></button>`;
+  h+=`<div class="card"><h3>Hit points</h3><div><span class="big">${G.hp}</span> <span class="mut">of ${mx}</span>${G.tmp?` <span class="tag">+${G.tmp} temporary</span>`:''}</div><div class="hp"><i style="width:${G.hp/mx*100}%"></i></div><div class="row"><input id="hpn" type="number" inputmode="numeric" min="1" placeholder="Amount" aria-label="Amount" style="width:110px;flex:none"><button class="btn" data-g="dmg">Take damage</button><button class="btn" data-g="heal">Heal</button><button class="btn" data-g="tmp">Temp HP</button></div><p class="sm mut" style="margin-top:8px">Type a number, then tap. Damage comes off temporary hit points first. Healing can't take you above ${mx}.</p>${G.hp===0?`<div class="tip"><b>You're at 0 HP and unconscious.</b> At the start of each of your turns, roll a death saving throw. Any healing wakes you up.<div class="row" style="margin-top:8px"><button class="btn p" data-g="ds" ${dsDone?'disabled':''}>Roll death save</button><span class="sm">Successes ${pip(3,G.ds[0])}</span><span class="sm">Failures ${pip(3,G.ds[1])}</span></div></div>`:''}</div>`;
+  h+=`<div class="card"><h3>Resources</h3><label class="chk"><input type="checkbox" id="insp" ${G.insp?'checked':''}>Heroic Inspiration <span class="sm mut">reroll any one die</span></label><div class="res"><span>Hit Point Die ${pip(1,G.hd)}<br><span class="sm mut">Spend during a short rest to heal d${H.c.hd} ${sg(H.m.CON)}.</span></span><button class="btn" data-g="hd" ${G.hd&&G.hp<mx?'':'disabled'}>Spend</button></div>${sm?`<div class="res"><span>${H.c.id==='Warlock'?'Pact Magic slot':'Level 1 spell slots'} ${pip(sm,G.slots)}<br><span class="sm mut">${H.c.id==='Warlock'?'Comes back on a short or long rest.':'Come back on a long rest. Cantrips are free.'}</span></span><button class="btn" data-g="slot-" ${G.slots?'':'disabled'}>Use</button><button class="btn" data-g="slot+" ${G.slots<sm?'':'disabled'}>Undo</button></div>`:''}${rs?`<div class="res"><span>${rs[0]}: <b>${G.res}</b> of ${rs[1]}<br><span class="sm mut">${rs[2]}</span></span><button class="btn" data-g="res-" ${G.res?'':'disabled'}>Use</button><button class="btn" data-g="res+" ${G.res<rs[1]?'':'disabled'}>Undo</button></div>`:''}<div class="row" style="margin-top:12px"><button class="btn p" data-g="sr">Short rest</button><button class="btn p" data-g="lr">Long rest</button></div><p class="sm mut" style="margin-top:8px">Only rest when the DM says your party rests.</p></div>`;
+  h+=`<div class="card wide"><h3>Tap to roll</h3><p class="sm mut">If the DM says you have advantage or disadvantage, pick it first. It applies to your next roll only. Skills in bold are ones you're trained in.</p><div class="row">${[['n','Normal'],['a','Advantage'],['d','Disadvantage']].map(([k,l])=>`<button class="btn ${G.mode===k?'on':''}" data-gm="${k}" aria-pressed="${G.mode===k}">${l}</button>`).join('')}</div><h3 class="sub3">Combat</h3><div class="rb">${RB('Initiative',ini,'ci')}${RB(H.c.atk[0]+' attack',am+2,'a')}<button class="btn" data-g="dmgr"><span>${H.c.atk[0]} damage</span><b>${H.c.atk[1]}${sg(am)}</b></button>${H.c.ca?RB('Spell attack',2+H.m[H.c.ca],'a'):''}</div>${H.c.ca?`<p class="sm mut" style="margin-top:6px">Your spell save DC is <b>${10+H.m[H.c.ca]}</b>. When an enemy resists one of your spells, tell the DM this number.</p>`:''}<h3 class="sub3">Saving throws</h3><div class="rb">${AB.map(a=>{const p=H.sv.includes(a);return RB(ABN[a]+' save',H.m[a]+(p?2:0),'s',p?'':'np')}).join('')}</div><h3 class="sub3">Skills</h3><div class="rb">${SKN.map(k=>{const p=H.prof.has(k);return RB(k,H.m[SK[k]]+(p?2:0),'c',p?'':'np')}).join('')}</div><h3 class="sub3">Recent rolls</h3><div class="log">${G.last.length?G.last.map((x,i)=>`<div class="${i?'':'why'}">${x}</div>`).join(''):'<div class="mut">Tap anything above to roll it.</div>'}</div></div>`;
+ }
+ h+=`<div class="card"><h3>My turn checklist</h3><p class="sm mut">Tap each one as you use it, then start fresh on your next turn.</p>${TU.map(([k,l,d])=>{const u=G.turn.includes(k);return`<button class="card pick tu ${u?'used':''}" data-tu="${k}" aria-pressed="${u}"><b>${l}</b><br><span class="sm mut">${d}</span></button>`}).join('')}<div class="row" style="margin-top:8px"><button class="btn p" data-g="nt">Start a new turn</button><a class="btn" href="#reference" style="display:inline-flex;align-items:center;text-decoration:none">See all actions</a></div></div>`;
+ h+=`<div class="card"><h3>Conditions</h3><p class="sm mut">The DM tells you when a condition starts or ends. Tap to mark it, and its effect shows below.</p><div class="chips">${COND.map(c=>{const on=G.cond.includes(c);return`<button class="btn ${on?'p':''}" data-cd="${c}" aria-pressed="${on}">${c}</button>`}).join('')}</div>${G.cond.map(c=>`<div class="tip"><b>${c}:</b> ${condTxt(c)}</div>`).join('')}</div>`;
+ h+=`<div class="card"><h3>Not sure what to do?</h3><ul><li>Ask the DM a question: "What do I see?" or "Who else is here?"</li><li>Talk to someone. Every townsperson knows something.</li><li>Take a closer look at anything odd the DM mentioned.</li><li>Ask another player what their hero is doing, and help them.</li><li>Do what your hero would do, even if it isn't the best move.</li><li>In a fight and unsure? Attack the nearest enemy, or Dodge if you're hurt.</li></ul></div>`;
+ h+=`<div class="card wide"><h3>Session notes</h3><p class="sm mut">Saved as you type, in this browser.</p><div class="notes">${NT.map(([k,l,p])=>`<label>${l}<textarea rows="4" data-nt="${k}" placeholder="${p}">${esc(G.n[k])}</textarea></label>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn" data-g="copyn">Copy notes</button><button class="btn" data-g="resetg">Clear trackers and notes</button></div><p class="sm mut" id="gm" role="status"></p></div></div>`;
+ B.innerHTML=h}
+$('#play').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,H=hero();
+ if(d.gm){G.mode=d.gm;saveG();renderPlay();return}
+ if(d.sit){G.sit=G.sit===d.sit?'':d.sit;saveG();renderPlay();return}
+ if(d.rl){gRoll(d.rl,+d.md,d.kd);return}
+ if(d.cd){const i=G.cond.indexOf(d.cd);i>=0?G.cond.splice(i,1):G.cond.push(d.cd);saveG();renderPlay();return}
+ if(d.tu){const i=G.turn.indexOf(d.tu);i>=0?G.turn.splice(i,1):G.turn.push(d.tu);saveG();renderPlay();return}
+ const g=d.g;if(!g)return;
+ if(g==='nt'){G.turn=[];saveG();renderPlay();return}
+ if(g==='copyn'){const txt=NT.map(([k,l])=>l+':\n'+(G.n[k]||'-')).join('\n\n');const m=s=>$('#gm').textContent=s,no=()=>m('Copy was blocked here. Select the text in the boxes to copy it.');try{navigator.clipboard.writeText(txt).then(()=>m('Notes copied.'),no)}catch(err){no()}return}
+ if(g==='resetg'){if(!d.sure){d.sure='1';t.textContent='Tap again to clear everything';return}G=blankG();saveG();renderPlay();return}
+ if(!H)return;
+ const mx=maxHP(H),inp=$('#hpn'),n=Math.max(0,Math.floor(+(inp&&inp.value)||0)),rs=resOf(H),sm=slotMax(H);
+ if(g==='dmg'){if(!n)return;const ab=Math.min(G.tmp,n),rest=n-ab,was0=G.hp===0;G.tmp-=ab;G.hp=Math.max(0,G.hp-rest);let m=`<b>Took ${n} damage</b>${ab?` (${ab} came off temporary HP)`:''}. HP ${G.hp} of ${mx}.`;if(was0&&rest>0){G.ds[1]++;m+=` Damage at 0 HP counts as a failed death save.`}else if(G.hp===0)m+=` You drop to 0 and fall unconscious.`;gLog(m);return}
+ if(g==='heal'){if(!n)return;if(G.hp===0)G.ds=[0,0];G.hp=Math.min(mx,G.hp+n);gLog(`<b>Healed ${n}.</b> HP ${G.hp} of ${mx}.`);return}
+ if(g==='tmp'){if(!n)return;G.tmp=Math.max(G.tmp,n);gLog(`<b>Temporary HP: ${G.tmp}.</b> They don't stack, so you keep the higher amount.`);return}
+ if(g==='ds'){const k=r(20);if(k===20){G.hp=1;G.ds=[0,0];gLog(`Death save: <b>natural 20!</b> You wake up with 1 hit point.`);return}if(k===1)G.ds[1]+=2;else if(k>=10)G.ds[0]++;else G.ds[1]++;let m=`Death save: rolled <b>${k}</b>. ${k===1?'A natural 1 counts as two failures.':k>=10?'Success.':'Failure.'}`;if(G.ds[0]>=3)m+=` <b>Three successes: you're stable.</b> You stay unconscious but stop rolling.`;else if(G.ds[1]>=3)m+=` <b>Three failures.</b> By the rules your hero dies. Your DM has the final say.`;gLog(m);return}
+ if(g==='hd'){if(!G.hd)return;G.hd--;const k=r(H.c.hd),was=G.hp;G.hp=Math.min(mx,G.hp+Math.max(1,k+H.m.CON));if(was===0)G.ds=[0,0];gLog(`<b>Hit Point Die:</b> rolled ${k} ${sg(H.m.CON)}. You regain ${G.hp-was} HP, now ${G.hp} of ${mx}.`);return}
+ if(g==='slot-')G.slots=Math.max(0,G.slots-1);if(g==='slot+')G.slots=Math.min(sm,G.slots+1);if(g==='res-')G.res=Math.max(0,G.res-1);if(g==='res+'&&rs)G.res=Math.min(rs[1],G.res+1);
+ if(/^(slot|res)[+-]$/.test(g)){saveG();renderPlay();return}
+ if(g==='sr'){const p=[];if(H.c.id==='Warlock'){G.slots=sm;p.push('Your Pact Magic slot is back.')}if(rs&&['Barbarian','Fighter'].includes(H.c.id)&&G.res<rs[1]){G.res++;p.push(`One ${rs[0]} use is back.`)}if(G.hd&&G.hp<mx)p.push('Tap Spend on your Hit Point Die if you need healing.');gLog(`<b>Short rest</b> (1 hour). ${p.join(' ')}`);return}
+ if(g==='lr'){G.hp=mx;G.tmp=0;G.ds=[0,0];G.hd=1;G.slots=sm;G.res=rs?rs[1]:0;G.turn=[];const hu=H.s.id==='Human';if(hu)G.insp=true;gLog(`<b>Long rest.</b> Hit points, your Hit Point Die${sm?', spell slots':''}${rs?', '+rs[0]:''} all restored.${hu?' As a human, you also gain Heroic Inspiration.':''}${G.cond.includes('Exhaustion')?' Exhaustion drops one level: untick it if it is gone.':''}`);return}
+ if(g==='dmgr'){gDmg(H);return}
+});
+$('#play').addEventListener('change',e=>{if(e.target.id==='insp'){G.insp=e.target.checked;saveG()}});
+$('#play').addEventListener('input',e=>{const k=e.target.dataset.nt;if(k){G.n[k]=e.target.value;saveG()}});
+
+/* ---------- quick dice button ---------- */
+const fab=$('#fab'),fp=$('#fabp');let fm='n';
+const fabSet=o=>{fp.hidden=!o;fab.setAttribute('aria-expanded',String(o))};
+fab.addEventListener('click',()=>fabSet(fp.hidden));
+fp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='fabx'){fabSet(false);fab.focus();return}
+ if(b.dataset.fm){fm=b.dataset.fm;fp.querySelectorAll('[data-fm]').forEach(x=>x.classList.toggle('on',x===b));return}
+ if(b.dataset.fd){const n=+b.dataset.fd;let s;if(n===20&&fm!=='n'){const a=r(20),c=r(20),k=fm==='a'?Math.max(a,c):Math.min(a,c);s=`d20 with ${fm==='a'?'advantage':'disadvantage'}: ${a} and ${c}, keep <span class="big">${k}</span>`}else s=`d${n}: <span class="big">${r(n)}</span>`;$('#fabo').innerHTML=s}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!fp.hidden)fabSet(false)});
+
+/* ---------- boot ---------- */
+function start(d){if(d&&d.C)C=Object.assign(blank(),d.C);if(d&&d.G){G=Object.assign(blankG(),d.G);G.n=Object.assign(blankG().n,d.G.n||{})}if(d&&d.T)T=d.T;if(d&&d.P){P=Object.assign(P,d.P)}
+ route();renderBuild();renderP();renderRef()}
+window.claude?.hot?.snapshot?.(()=>({C,T,G,P:{tab:P.tab,hist:P.hist,dn:P.dn,cnt:P.cnt,mo:P.mo,mode:P.mode,adv:P.adv,rp:P.rp}}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
