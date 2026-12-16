@@ -165,7 +165,7 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mut)}
 </div></div>
 
 <div class="band" style="background:var(--card)"><div class="wrap">
-<h2>Six abilities describe every hero</h2>
+<h2 id="abilities">Six abilities describe every hero</h2>
 <p>Each ability has a score, usually 8 to 16 for a new hero. The score gives you a <b>modifier</b>, the number you actually add to rolls. Drag the slider to see how one turns into the other.</p>
 <div class="row" style="max-width:520px;margin-bottom:18px"><label for="slide" class="sm" style="width:100%">Ability score</label><input type="range" id="slide" min="1" max="20" value="14" style="flex:1;padding:0"><span class="big" id="slv">14</span><span>→ modifier <b id="slm" style="font-size:24px;color:var(--acc)">+2</b></span></div>
 <div class="abl" id="abl"></div>
@@ -230,6 +230,7 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mut)}
 <h2>Levelling up</h2>
 <p>Your DM decides when the party levels up. When they do, pick your class and new level to see what you gain, what you need to choose, and what we'd suggest for a new player.</p>
 <div class="ctrl"><label>Class<select id="luc"></select></label><label>Going up to level<select id="lul"></select></label><label id="lusw">Subclass<select id="lus"></select></label><label>Constitution modifier (optional)<select id="luk"></select></label></div>
+<p class="tip" style="margin-top:-6px"><b>Where is my Constitution modifier?</b> On your D&amp;D Beyond sheet, the Constitution box shows two numbers: your score (like 16) and your modifier, the one with a + or − sign (like +3). Pick the modifier here. It's added to your hit points every time you level up. <a href="#basics" data-goto="abilities">See how scores become modifiers</a>.</p>
 <div id="luout" class="lu"></div>
 </div></div>
 </section>
@@ -461,6 +462,7 @@ function renderLevel(){const c=SEL.lc||'Rogue',l=+(SEL.ll||2),D=LVD[c],k=SEL.lk=
  $('#luout').innerHTML=h}
 $('#levelup').addEventListener('change',e=>{const m={luc:'lc',lul:'ll',lus:'ls',luk:'lk'}[e.target.id];if(m){SEL[m]=e.target.value;if(m==='lc')SEL.ls='';saveSel();renderLevel()}});
 renderSpells();renderLevel();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-goto]');if(!a)return;const id=a.dataset.goto;setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({block:'start'})},60)});
 
 /* ---------- AT THE TABLE ---------- */
 const hero=()=>null;
