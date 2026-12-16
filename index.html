@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a141b);--ink:light-dark(#10202b,#e6eff5);--mut:light-dark(#4a5e6b,#9fb4c2);--ice:light-dark(#14435f,#0d2b3f);--card:light-dark(#eef5f9,#12222e);--line:light-dark(#cbdbe5,#24394a);--acc:light-dark(#c2362b,#ff7466);--ok:light-dark(#1d6b45,#6fd3a0)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a141b);--ink:light-dark(#10202b,#e6eff5);--mut:light-dark(#4a5e6b,#9fb4c2);--ice:light-dark(#14435f,#0d2b3f);--card:light-dark(#eef5f9,#12222e);--line:light-dark(#cbdbe5,#24394a);--acc:light-dark(#c2362b,#ff7466);--ok:light-dark(#1d6b45,#6fd3a0);--on:light-dark(#fff,#1d0a07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -23,7 +23,9 @@ p{margin:0 0 .8em;max-width:68ch}
 .mut{color:var(--mut)}.sm{font-size:14px}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 .btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
-.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+a.btn{color:inherit;text-decoration:none;display:inline-flex;align-items:center}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--on)}
+[style*="background:var(--acc)"]{color:var(--on)!important}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.on{outline:3px solid var(--acc);outline-offset:-3px}
 select,input,textarea{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}
@@ -52,7 +54,7 @@ nav a[aria-current=page]{background:#fff;color:#14435f}
 nav a{display:flex;align-items:center;gap:6px}
 nav .ic{width:22px;height:22px;display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav .sh{display:none}
-.fab{position:fixed;right:16px;bottom:20px;z-index:6;width:60px;height:60px;border-radius:50%;border:0;background:var(--acc);color:#fff;font:700 18px Cinzel,serif;box-shadow:0 4px 14px #0005;cursor:pointer}
+.fab{position:fixed;right:14px;bottom:18px;z-index:6;width:50px;height:50px;border-radius:50%;border:0;background:var(--acc);color:var(--on);font:700 15px Cinzel,serif;box-shadow:0 4px 14px #0005;cursor:pointer}
 .fabp{position:fixed;right:16px;bottom:90px;z-index:6;width:min(340px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 8px 30px #0006}
 .fabp .die{width:52px;height:52px;font-size:15px}
 .fabp .btn{min-height:40px;padding:6px 10px;font-size:14px}
@@ -67,7 +69,7 @@ nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid #ffffff
 nav .scroll{padding:4px;gap:2px}
 nav a{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;font-size:12px;min-height:58px;text-align:center}
 nav .ic{display:block}nav .lg{display:none}nav .sh{display:inline}
-.fab{bottom:calc(82px + env(safe-area-inset-bottom))}
+.fab{bottom:calc(80px + env(safe-area-inset-bottom))}
 .fabp{bottom:calc(152px + env(safe-area-inset-bottom))}
 #toast{left:16px;transform:translateY(16px);bottom:calc(86px + env(safe-area-inset-bottom));max-width:calc(100vw - 108px)}
 #toast.show{transform:none}
@@ -206,7 +208,7 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mut)}
 .sp h4{font:700 18px "Source Sans 3",sans-serif;margin:22px 0 8px}
 .spl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .spl .card b{display:block;font-size:17px;margin-bottom:2px}
-.cold{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--acc);color:#fff}
+.cold{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--acc);color:var(--on)}
 .basics2 .card h3{font:700 18px "Source Sans 3",sans-serif;margin:0 0 4px}
 .lu ul{margin:6px 0 0}.lu li{margin-bottom:6px}
 .subs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
@@ -216,10 +218,10 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mut)}
 <section id="spells" class="tab" hidden>
 <div class="band"><div class="wrap">
 <h2>Spells made simple</h2>
-<p>How magic works, then good first picks for your class. These are short summaries in plain words. Tap a spell on D&amp;D Beyond for its full rules.</p>
+<p>How magic works, then good first picks for your class, plus any magic from your species or a feat. These are short summaries in plain words. Tap a spell on D&amp;D Beyond for its full rules.</p>
 <div class="grid basics2" id="spbasics"></div>
 <h3 style="margin-top:28px">Your class's spells</h3>
-<div class="ctrl"><label>Class<select id="spc"></select></label><label>Your level<select id="spl"></select></label></div>
+<div class="ctrl"><label>Class<select id="spc"></select></label><label>Your level<select id="spl"></select></label><label>Species<select id="spsp" data-k="sp"></select></label><label class="linw">Lineage or legacy<select id="splin" data-k="lin"></select></label><label>Magic from a feat<select id="spmi" data-k="mi"></select></label></div>
 <div id="spout" class="sp"></div>
 </div></div>
 </section>
@@ -228,8 +230,8 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mut)}
 <section id="levelup" class="tab" hidden>
 <div class="band"><div class="wrap">
 <h2>Levelling up</h2>
-<p>Your DM decides when the party levels up. When they do, pick your class and new level to see what you gain, what you need to choose, and what we'd suggest for a new player.</p>
-<div class="ctrl"><label>Class<select id="luc"></select></label><label>Going up to level<select id="lul"></select></label><label id="lusw">Subclass<select id="lus"></select></label><label>Constitution modifier (optional)<select id="luk"></select></label></div>
+<p>Your DM decides when the party levels up. When they do, pick your class and new level to see what you gain, what you need to choose, and what we'd suggest for a new player. Add your species and any magic from a feat, like Magic Initiate, to include those too.</p>
+<div class="ctrl"><label>Class<select id="luc"></select></label><label>Going up to level<select id="lul"></select></label><label id="lusw">Subclass<select id="lus"></select></label><label>Species<select id="lusp" data-k="sp"></select></label><label class="linw">Lineage or legacy<select id="lulin" data-k="lin"></select></label><label>Magic from a feat<select id="lumi" data-k="mi"></select></label><label>Constitution modifier (optional)<select id="luk"></select></label></div>
 <p class="tip" style="margin-top:-6px"><b>Where is my Constitution modifier?</b> On your D&amp;D Beyond sheet, the Constitution box shows two numbers: your score (like 16) and your modifier, the one with a + or − sign (like +3). Pick the modifier here. It's added to your hit points every time you level up. <a href="#basics" data-goto="abilities">See how scores become modifiers</a>.</p>
 <div id="luout" class="lu"></div>
 </div></div>
@@ -253,6 +255,11 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mut)}
 
 <!-- ============ AT THE TABLE ============ -->
 <style>
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 24px}.toc .btn{min-height:40px;padding:6px 12px;font-size:15px}
+.ltog{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:44px}
+.ltog::after{content:"+";flex:none;font:700 30px/1 "Source Sans 3",sans-serif;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:2px solid currentColor}
+.ltog[aria-expanded=true]::after{content:"−"}.ltog:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.lbody{margin-top:14px}
 .pgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .pgrid .wide{grid-column:1/-1}
 .sub3{font-family:"Source Sans 3",sans-serif;font-size:17px;margin:16px 0 8px}
@@ -388,6 +395,28 @@ const DEC=[['+5','A modifier. Add it to your d20 (twenty-sided die) roll. "+5 to
 $('#decode').innerHTML=DEC.map(([k,d])=>`<div class="card"><h3 style="font-family:'Source Sans 3',sans-serif;font-size:19px">${esc(k)}</h3>${esc(d)}</div>`).join('');
 DEC.forEach(([k,d])=>REF.push(['Reading your sheet',k,d]));RG.splice(0,RG.length,...['All',...new Set(REF.map(x=>x[0]))]);
 
+/* ---------- species and feat magic ---------- */
+const SPN=['Aasimar','Dragonborn','Dwarf','Elf','Gnome','Goliath','Halfling','Human','Orc','Tiefling','Other'];
+const SPD={'Dancing Lights':`Up to four floating lights you can move around.`,'Faerie Fire':`Outlines enemies in light so attacks against them have advantage (concentration).`,'Darkness':`Magical darkness that normal sight can't see through (concentration).`,'Prestidigitation':`Tiny tricks: light a candle, clean your clothes, warm a drink.`,'Detect Magic':`Sense magic nearby (concentration). Can be cast as a ritual.`,'Misty Step':`Teleport 30 feet as a bonus action.`,'Druidcraft':`Small nature tricks, like predicting tomorrow's weather.`,'Longstrider':`+10 feet speed for an hour.`,'Pass without Trace':`Your whole party gets +10 to Stealth (concentration).`,'Minor Illusion':`Create a small fake sound or object.`,'Speak with Animals':`Talk with beasts for 10 minutes. Handy with sled dogs and wolves.`,'Mending':`Repair a small break or tear, like a torn cloak or a snapped rope.`,'Poison Spray':`A puff of poison: a ranged attack that deals poison damage.`,'Ray of Sickness':`A sickly ray that deals poison damage and can poison the target.`,'Hold Person':`Paralyse a humanoid enemy (concentration).`,'Chill Touch':`A ghostly touch that deals necrotic damage and stops healing for a turn.`,'False Life':`Gain temporary hit points.`,'Ray of Enfeeblement':`Weakens a creature so its Strength attacks do less (concentration).`,'Fire Bolt':`A ranged fire attack. Many cold creatures hate fire.`,'Hellish Rebuke':`Reaction: flames burn a creature that damaged you.`,'Thaumaturgy':`Small wonders: a booming voice, flickering flames, tremors.`,'Light':`Make an object glow like a torch for an hour.`,'Guidance':`Add 1d4 to an ally's ability check.`,'Sacred Flame':`Holy fire falls on a foe: radiant damage.`,'Bless':`Up to three allies add 1d4 to attacks and saving throws (concentration).`,'Healing Word':`Heal an ally from a distance as a bonus action.`,'Produce Flame':`A flame in your hand for light, which you can hurl as a fire attack.`,'Goodberry':`Ten magic berries: each heals 1 hit point and feeds someone for a day.`,'Mage Hand':`A floating hand that moves small things from 30 feet away.`,'Find Familiar':`A spirit animal helper that scouts for you, and stays until dismissed.`,'Shield':`Reaction: +5 Armor Class until your next turn.`};
+const LIN={Elf:{'Drow':[['Dancing Lights'],{3:'Faerie Fire',5:'Darkness'}],'High elf':[['Prestidigitation'],{3:'Detect Magic',5:'Misty Step'}],'Wood elf':[['Druidcraft'],{3:'Longstrider',5:'Pass without Trace'}]},
+ Gnome:{'Forest gnome':[['Minor Illusion'],{1:'Speak with Animals'}],'Rock gnome':[['Mending','Prestidigitation'],{}]},
+ Tiefling:{'Abyssal':[['Poison Spray','Thaumaturgy'],{3:'Ray of Sickness',5:'Hold Person'}],'Chthonic':[['Chill Touch','Thaumaturgy'],{3:'False Life',5:'Ray of Enfeeblement'}],'Infernal':[['Fire Bolt','Thaumaturgy'],{3:'Hellish Rebuke',5:'Darkness'}]}};
+const SPF={Aasimar:{3:`Celestial Revelation: once per long rest, transform for a minute (glowing wings, a radiant aura or a frightening shroud) and deal extra damage.`},Dragonborn:{5:`Draconic Flight: once per long rest, sprout spectral wings and fly for 10 minutes.`},Goliath:{5:`Large Form: once per long rest, grow to Large size for 10 minutes, with advantage on Strength checks and +10 feet speed.`}};
+const MI={Cleric:[['Guidance','Sacred Flame'],['Bless','Healing Word']],Druid:[['Guidance','Produce Flame'],['Goodberry']],Wizard:[['Fire Bolt','Mage Hand'],['Find Familiar','Shield']]};
+function extraCtl(pre){const sp=SEL.sp||'',L=LIN[sp];let lin=SEL.lin||'';if(!L||!L[lin])lin='';
+ $(`#${pre}sp`).innerHTML=`<option value="">Not chosen</option>`+opts(SPN.map(x=>[x,x==='Other'?'Another species':x]),sp);
+ const w=$(`#${pre}lin`).closest('.linw');w.hidden=!L;if(L)$(`#${pre}lin`).innerHTML=`<option value="">Not chosen</option>`+opts(Object.keys(L).map(x=>[x,x]),lin);
+ $(`#${pre}mi`).innerHTML=`<option value="">None</option>`+opts(Object.keys(MI).map(x=>[x,`Magic Initiate (${x})`]),SEL.mi||'');return{sp,lin,mi:SEL.mi||''}}
+const spItem=n=>`<div class="card"><b>${n}</b>${SPD[n]||''}</div>`;
+function extraSpells(l){const{sp,lin,mi}={sp:SEL.sp||'',lin:SEL.lin||'',mi:SEL.mi||''};let h='';const L=LIN[sp]&&LIN[sp][lin];
+ if(LIN[sp]&&!L)h+=`<p class="tip">Choose your ${sp==='Tiefling'?'legacy':'lineage'} above to see your ${sp.toLowerCase()} spells.</p>`;
+ if(L){const unl=Object.entries(L[1]).filter(([lv])=>+lv<=l).map(([,n])=>n),next=Object.entries(L[1]).filter(([lv])=>+lv>l);
+  h+=`<h4>From being ${an(lin.toLowerCase())}</h4><p class="sm mut" style="margin-top:0">Cantrips whenever you like. ${sp==='Gnome'?'Speak with Animals is always prepared, and you can cast it free a few times per long rest.':'Each other spell: once per long rest for free, or with your own spell slots if you have them.'}</p><div class="spl">${[...L[0],...unl].map(spItem).join('')}</div>${next.length?`<p class="sm mut" style="margin-top:8px">${next.map(([lv,n])=>`${n} unlocks at level ${lv}`).join('. ')}.</p>`:''}`}
+ if(sp==='Aasimar')h+=`<h4>From being an aasimar</h4><div class="spl">${spItem('Light')}</div>`;
+ if(mi){const[c,s1]=MI[mi];h+=`<h4>From Magic Initiate (${mi})</h4><p class="sm mut" style="margin-top:0">Two cantrips, plus one level 1 spell you can cast once per long rest for free (or with your own spell slots). Each time you gain a level, you can swap one of them for another from the ${mi.toLowerCase()} list. Popular picks:</p><div class="spl">${[...c,...s1].map(spItem).join('')}</div>`}
+ if(sp==='Other')h+=`<p class="tip">Species from other books can have their own spells. Check your species on D&amp;D Beyond.</p>`;
+ return h}
+
 /* ---------- SPELLS AND LEVEL UP ---------- */
 const an=w=>(/^[AEIOU]/i.test(w)?'an ':'a ')+w;
 const CLS12=['Barbarian','Bard','Cleric','Druid','Fighter','Monk','Paladin','Ranger','Rogue','Sorcerer','Warlock','Wizard'];
@@ -412,21 +441,21 @@ const opts=(a,v)=>a.map(([k,l])=>`<option value="${k}" ${String(v)===String(k)?'
 const ord=n=>n+(n===1?'st':n===2?'nd':n===3?'rd':'th');
 const slotsOf=(c,l)=>{const s=SPC[c];if(!s)return null;if(s.t==='pact'){const[q,lv]=PACT[l-1];return{txt:`${q} × ${ord(lv)}-level`,max:lv}}const a=SLOTS[s.t][l-1];return{txt:a.map((q,i)=>`${q} × ${ord(i+1)}`).join(', '),max:a.length}};
 const spCard=([n,d,c])=>`<div class="card"><b>${n}</b>${d}${c?'<br><span class="cold">Great in the cold</span>':''}</div>`;
-function renderSpells(){const c=SEL.sc||'Wizard',l=+(SEL.sl||1);
+function renderSpells(){const c=SEL.sc||'Wizard',l=+(SEL.sl||1);extraCtl('sp');const ex=extraSpells(l),exh=ex?`<h3 style="margin-top:28px">Extra magic from your species or feat</h3>${ex}`:'';
  $('#spc').innerHTML=opts(CLS12.map(x=>[x,x]),c);$('#spl').innerHTML=opts([1,2,3,4,5].map(x=>[x,`Level ${x}`]),l);
  const s=SPC[c];let h='';
  if(!s){const sub=c==='Fighter'?'Eldritch Knight':c==='Rogue'?'Arcane Trickster':'';
-  h=`<div class="card"><h3 style="font:700 19px 'Source Sans 3',sans-serif">${c}s don't cast spells from their class</h3><p>${sub?`At level 3 you can choose the <b>${sub}</b> subclass, which learns wizard spells using Intelligence. It gets 2 first-level slots at level 3, and 3 at levels 4 and 5. Look at the Wizard picks for ideas.`:`Your power comes from training and toughness instead.`}</p><p style="margin:0">You can still get a little magic from a feat like <b>Magic Initiate</b>: two cantrips plus one level 1 spell you can cast once per long rest for free. Those don't change as you level up.</p></div>`;
+  h=`<div class="card"><h3 style="font:700 19px 'Source Sans 3',sans-serif">${c}s don't cast spells from their class</h3><p>${sub?`At level 3 you can choose the <b>${sub}</b> subclass, which learns wizard spells using Intelligence. It gets 2 first-level slots at level 3, and 3 at levels 4 and 5. Look at the Wizard picks for ideas.`:`Your power comes from training and toughness instead.`}</p><p style="margin:0">You can still get a little magic from your species, or from a feat like <b>Magic Initiate</b>: two cantrips plus one level 1 spell you can cast once per long rest for free. Choose them in the dropdowns above.</p></div>`;
   if(sub&&l>=3)h+=`<h4>Good first wizard picks for ${an(sub)}</h4><div class="spl">${SPC.Wizard.p[1].filter(x=>['Shield','Find Familiar','Sleep','Magic Missile'].includes(x[0])).map(spCard).join('')}</div>`;
-  $('#spout').innerHTML=h;return}
+  $('#spout').innerHTML=h+exh;return}
  const sl=slotsOf(c,l),cant=s.can?s.can[l-1]:0;
  h=`<div class="sum"><div><span class="sm">Spell ability</span><b>${s.ab}</b></div>${cant?`<div><span class="sm">Cantrips</span><b>${cant}</b></div>`:''}<div><span class="sm">Prepared spells</span><b>${s.prep[l-1]}</b></div><div><span class="sm">Spell slots</span><b style="font-size:19px">${sl.txt}</b></div></div><p class="tip">${s.ch}</p>`;
  if(s.p[0]&&cant)h+=`<h4>Cantrips</h4><div class="spl">${s.p[0].map(spCard).join('')}</div>`;
  for(let i=1;i<=3;i++){if(i>sl.max||!s.p[i])continue;h+=`<h4>${ord(i)}-level spells</h4><div class="spl">${s.p[i].map(spCard).join('')}</div>`}
  const nx=s.t==='half'?(l<5?`2nd-level spells unlock at level 5.`:''):(sl.max<3?`${ord(sl.max+1)}-level spells unlock at level ${sl.max===1?3:5}.`:'');
  if(nx)h+=`<p class="sm mut" style="margin-top:12px">${nx}</p>`;
- $('#spout').innerHTML=h}
-$('#spells').addEventListener('change',e=>{if(e.target.id==='spc')SEL.sc=e.target.value;if(e.target.id==='spl')SEL.sl=e.target.value;saveSel();renderSpells()});
+ $('#spout').innerHTML=h+exh}
+$('#spells').addEventListener('change',e=>{if(e.target.id==='spc')SEL.sc=e.target.value;if(e.target.id==='spl')SEL.sl=e.target.value;if(e.target.dataset.k){SEL[e.target.dataset.k]=e.target.value;if(e.target.dataset.k==='sp')SEL.lin=''}saveSel();renderSpells();renderLevel()});
 
 const LVD={
 Barbarian:{f:{2:[`Danger Sense: advantage on Dexterity saving throws against things you can see, like traps.`,`Reckless Attack: choose to get advantage on Strength attacks this turn, but enemies get advantage against you until your next turn.`],3:[`Subclass: choose your Barbarian Path.`,`Primal Knowledge: one more skill from the barbarian list. While raging, some skill checks can use Strength.`,`Rage uses go up to 3.`],4:[`Feat: an Ability Score Improvement or another feat.`],5:[`Extra Attack: attack twice when you take the Attack action.`,`Fast Movement: +10 feet speed when not in heavy armour.`]},c:{3:`Choose one extra skill.`},sub:[['Path of the Berserker',`When you attack recklessly while raging, your first hit each turn deals big extra damage. Simple and hard-hitting.`,1],['Path of the Wild Heart',`Animal spirits: bear (resist almost all damage), eagle (Dash and Disengage easily) or wolf (allies get advantage near you). Speak with Animals as a ritual.`],['Path of the World Tree',`Raging gives you temporary hit points, and you can pass some to nearby allies each turn.`],['Path of the Zealot',`While raging, your first hit each turn adds holy damage, and you can heal yourself with a pool of dice.`]]},
@@ -442,27 +471,43 @@ Sorcerer:{f:{2:[`Font of Magic: Sorcery Points (equal to your level) that you ca
 Warlock:{f:{2:[`Magical Cunning: once per long rest, a 1-minute rite recovers half your spell slots.`,`Eldritch Invocations go up to 3.`],3:[`Subclass: choose your Warlock Patron. Its spells are always prepared.`],4:[`Feat: an Ability Score Improvement or another feat.`,`One more cantrip.`],5:[`Eldritch Invocations go up to 5.`]},c:{2:`Choose two new Eldritch Invocations.`,5:`Choose two new Eldritch Invocations.`},sub:[['Archfey Patron',`Free Misty Steps that also charm or protect. Tricky and mobile.`],['Celestial Patron',`A pool of healing dice and holy spells. The party's backup healer.`],['Fiend Patron',`Temporary hit points whenever you drop an enemy, and fire spells like Burning Hands. Sturdy and strong.`,1],['Great Old One Patron',`Telepathy and eerie psychic spells.`]]},
 Wizard:{f:{2:[`Scholar: Expertise in one of Arcana, History, Investigation, Medicine, Nature or Religion.`],3:[`Subclass: choose your Wizard subclass.`],4:[`Feat: an Ability Score Improvement or another feat.`,`One more cantrip.`],5:[`Memorize Spell: on a short rest, swap one prepared spell for another from your spellbook.`]},c:{2:`Choose a skill for Expertise.`},sub:[['Abjurer',`An Arcane Ward that soaks up damage. The safest wizard.`],['Diviner',`Portent: roll two d20s each day, and use them to replace any roll you see. Very powerful.`],['Evoker',`Your damage cantrips still deal half damage when they miss or the target saves.`,1],['Illusionist',`Better illusions, including a Minor Illusion with both sound and image.`]]}};
 const MARTIAL=['Barbarian','Fighter','Monk','Rogue'];
-function renderLevel(){const c=SEL.lc||'Rogue',l=+(SEL.ll||2),D=LVD[c],k=SEL.lk==null||SEL.lk===''?null:+SEL.lk;let sb=SEL.ls||'';if(!D.sub.some(x=>x[0]===sb))sb='';
+function renderLevel(){const c=SEL.lc||'Rogue',l=+(SEL.ll||2),D=LVD[c],k=SEL.lk==null||SEL.lk===''?null:+SEL.lk;const X=extraCtl('lu'),dw=X.sp==='Dwarf'?1:0;let sb=SEL.ls||'';if(!D.sub.some(x=>x[0]===sb))sb='';
  $('#luc').innerHTML=opts(CLS12.map(x=>[x,x]),c);$('#lul').innerHTML=opts([2,3,4,5].map(x=>[x,`Level ${x}`]),l);
  $('#lusw').hidden=l<3;$('#lus').innerHTML=`<option value="">Not chosen yet</option>`+opts(D.sub.map(x=>[x[0],x[0]]),sb);
  $('#luk').innerHTML=`<option value="">I'm not sure</option>`+opts([-1,0,1,2,3,4].map(x=>[x,sg(x)]),k);
- const hd=HD[c],avg=hd/2+1,hp=k==null?`${avg} + your Constitution modifier`:`${Math.max(1,avg+k)}`;
+ const hd=HD[c],avg=hd/2+1,hp=k==null?`${avg+dw}`:`${Math.max(1,avg+k)+dw}`;
+ const nf=[...D.f[l]],LX=LIN[X.sp]&&LIN[X.sp][X.lin];
+ if(LX&&LX[1][l])nf.push(`${X.lin}: you can now cast ${LX[1][l]} once per long rest for free.`);
+ if(SPF[X.sp]&&SPF[X.sp][l])nf.push(SPF[X.sp][l]);
+ if(l===5){nf.push(`Proficiency bonus becomes +3: every skill, saving throw, attack and spell you're trained in gets 1 better, and anything you can use "proficiency bonus times" gets an extra use.`);if((SPC[c]&&SPC[c].can)||X.mi||(LX&&LX[0].some(n=>['Fire Bolt','Poison Spray','Chill Touch','Produce Flame','Sacred Flame'].includes(n))))nf.push(`Damage cantrips get stronger: they roll an extra die, like Fire Bolt going from 1d10 to 2d10.`)}
+ if(dw)nf.push(`Dwarven Toughness: 1 extra hit point this level, as at every level.`);
  const cho=[];if(l===3)cho.push(`Your subclass. It's the biggest choice of these levels: see the options below.`);if(l===4)cho.push(`A feat. See our suggestion below.`);if(D.c[l])cho.push(D.c[l]);
  const s=SPC[c];if(s){const a=slotsOf(c,l-1),b=slotsOf(c,l);if(s.prep[l-1]>s.prep[l-2])cho.push(`Prepare ${s.prep[l-1]} spells instead of ${s.prep[l-2]}. See the Spells tab for ideas.`);if(b.max>a.max)cho.push(`You can now cast ${ord(b.max)}-level spells.`);}
  if((c==='Fighter'&&sb==='Eldritch Knight'||c==='Rogue'&&sb==='Arcane Trickster')&&l>=3)cho.push(`Choose wizard spells for your subclass. See the Spells tab for ideas.`);
+ if(X.mi)cho.push(`Optional: swap one of your Magic Initiate (${X.mi}) spells for another from the ${X.mi.toLowerCase()} list.`);
+ if(LIN[X.sp]&&!X.lin)cho.push(`Choose your ${X.sp==='Tiefling'?'legacy':'lineage'} in the dropdown above to see any new ${X.sp.toLowerCase()} spells.`);
  const R=D.sub.find(x=>x[2]),mart=MARTIAL.includes(c);
- let h=`<div class="sum"><div><span class="sm">Hit points gained</span><b>${hp}</b></div><div><span class="sm">Or roll</span><b>1d${hd}${k==null?'':sg(k)}</b>${k==null?'<span class="sm">plus Constitution</span>':''}</div></div>
-<div class="grid"><div class="card"><h3 style="font:700 19px 'Source Sans 3',sans-serif">New at level ${l}</h3><ul>${D.f[l].map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ let h=`<div class="sum"><div><span class="sm">Hit points gained</span><b>${hp}</b>${k==null?`<span class="sm">plus your Constitution modifier</span>`:''}${dw?`<span class="sm"> (includes +1 for being a dwarf)</span>`:''}</div><div><span class="sm">Or roll</span><b>1d${hd}${k==null?'':sg(k)}${dw?' +1':''}</b>${k==null?`<span class="sm">plus your Constitution modifier</span>`:''}</div></div>
+<div class="grid"><div class="card"><h3 style="font:700 19px 'Source Sans 3',sans-serif">New at level ${l}</h3><ul>${nf.map(x=>`<li>${x}</li>`).join('')}</ul></div>
 <div class="card"><h3 style="font:700 19px 'Source Sans 3',sans-serif">Choices to make</h3>${cho.length?`<ul>${cho.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p style="margin:0">Nothing to choose this time. D&amp;D Beyond adds it all for you.</p>`}</div></div>`;
  if(l===4)h+=`<h3 style="margin-top:24px">Our feat suggestion</h3><div class="card"><p><b>Ability Score Improvement</b> is the safe choice: +2 to ${MAIN[c]}, your main ability. If that score is odd, put +1 there and +1 in Constitution instead.</p><p style="margin:0">Other good feats: ${mart?`<b>Great Weapon Master</b> (heavy weapons) or <b>Sharpshooter</b> (bows and crossbows) for more damage; <b>Tough</b> for 2 extra hit points per level; <b>Alert</b> to act first.`:`<b>War Caster</b> to keep concentration and cast with your hands full; <b>Resilient</b> (Constitution) for better concentration saves; <b>Alert</b> or <b>Lucky</b>.`}</p></div>`;
  if(l>=3){h+=`<h3 style="margin-top:24px">${l===3?'Pick your subclass':'Your subclass'}</h3>${l===3?`<p>New player? We'd suggest <b>${R[0]}</b>. Pick the one that sounds most fun, though. All four are good.</p>`:''}<div class="subs">${D.sub.filter(x=>l===3||!sb||x[0]===sb).map(([n,d,r])=>`<div class="card ${sb===n?'pick2':''}">${r?'<span class="tag">Good first choice</span>':''}${sb===n?'<span class="tag" style="background:var(--acc)">Your choice</span>':''}<b style="display:block;font-size:17px;margin-top:6px">${n}</b>${d}</div>`).join('')}</div>`;
   if(l>3&&!sb)h+=`<p class="sm mut" style="margin-top:8px">Choose your subclass above to see only yours.</p>`;
   h+=`<p class="sm mut" style="margin-top:8px">Older subclasses, like the Arcana Domain, also appear on D&amp;D Beyond if your campaign has their books.</p>`}
- h+=`<h3 style="margin-top:24px">How to level up on D&amp;D Beyond</h3><div class="card"><ol class="steps2"><li>Wait for your DM to say the party levels up. Most groups use milestones, not experience points.</li><li>Open your character, then the character builder (Manage, or Level Up), and go to the <b>Class</b> step.</li><li>Raise your level by one. New features appear, and any choices are marked for you to fill in.</li><li>Hit points: in your character settings, <b>Fixed</b> uses the average (${avg}${k==null?' + Constitution':sg(k)}), and <b>Manual</b> lets you type in a roll. Ask your DM which your table uses.</li>${s?`<li>Open <b>Manage Spells</b> and prepare your new spells.</li>`:''}<li>Check your sheet, then tell your DM you're done.</li></ol></div>`;
+ h+=`<h3 style="margin-top:24px">How to level up on D&amp;D Beyond</h3><div class="card"><ol class="steps2"><li>Wait for your DM to say the party levels up. Most groups use milestones, not experience points.</li><li>Open your character, then the character builder (Manage, or Level Up), and go to the <b>Class</b> step.</li><li>Raise your level by one. New features appear, and any choices are marked for you to fill in.</li><li>Hit points: in your character settings, <b>Fixed</b> uses the average (${avg}${k==null?' + Constitution':sg(k)}${dw?' + 1':''}), and <b>Manual</b> lets you type in a roll. Ask your DM which your table uses.</li>${s?`<li>Open <b>Manage Spells</b> and prepare your new spells.</li>`:''}<li>Check your sheet, then tell your DM you're done.</li></ol></div>`;
  $('#luout').innerHTML=h}
-$('#levelup').addEventListener('change',e=>{const m={luc:'lc',lul:'ll',lus:'ls',luk:'lk'}[e.target.id];if(m){SEL[m]=e.target.value;if(m==='lc')SEL.ls='';saveSel();renderLevel()}});
+$('#levelup').addEventListener('change',e=>{const m={luc:'lc',lul:'ll',lus:'ls',luk:'lk'}[e.target.id]||e.target.dataset.k;if(m){SEL[m]=e.target.value;if(m==='lc')SEL.ls='';if(m==='sp')SEL.lin='';saveSel();renderLevel();renderSpells()}});
 renderSpells();renderLevel();
-document.addEventListener('click',e=>{const a=e.target.closest('[data-goto]');if(!a)return;const id=a.dataset.goto;setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({block:'start'})},60)});
+{const bands=[...document.querySelectorAll('#basics > .band')],toc=[];
+ bands.forEach((b,i)=>{const w=b.querySelector(':scope > .wrap'),h=w&&w.querySelector(':scope > h2');if(!h||i===0)return;
+  const body=document.createElement('div');body.className='lbody';while(h.nextSibling)body.appendChild(h.nextSibling);w.appendChild(body);body.hidden=true;
+  const t=document.createElement('button');t.type='button';t.className='ltog';t.setAttribute('aria-expanded','false');while(h.firstChild)t.appendChild(h.firstChild);h.appendChild(t);
+  const id=h.id||('ls'+i);h.id=id;toc.push([id,t.textContent]);
+  t.addEventListener('click',()=>{const o=body.hidden;body.hidden=!o;t.setAttribute('aria-expanded',String(o))})});
+ const d=document.createElement('div');d.innerHTML=`<p class="sm mut" style="margin:0 0 6px">Tap a section below to open it, or jump straight there:</p><div class="toc">${toc.map(([id,l])=>`<button type="button" class="btn" data-open="${id}">${esc(l)}</button>`).join('')}</div>`;
+ const pth=$('#path');pth.after(d);
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const h=document.getElementById(b.dataset.open),t=h.querySelector('.ltog');if(t.getAttribute('aria-expanded')==='false')t.click();h.scrollIntoView({block:'start'})})}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-goto]');if(!a)return;const id=a.dataset.goto;setTimeout(()=>{const el=document.getElementById(id);if(!el)return;const tg=el.querySelector('.ltog');if(tg&&tg.getAttribute('aria-expanded')==='false')tg.click();el.scrollIntoView({block:'start'})},60)});
 
 /* ---------- AT THE TABLE ---------- */
 const hero=()=>null;
@@ -580,7 +625,7 @@ SIT.splice(6,0,['cold','Travelling in the cold',H=>[`Check that you have cold-we
  const BLK='p,li,dd,dt,.card,.tip,.ir,.log>div,#toast,#tipbox,.out,h1,h2,h3,summary,label,.teach,blockquote,.stat>div,.bst,.hrow,footer';
  const done=new WeakMap();
  function fix(t){const el=t.parentElement;if(!el||el.closest(SKIP))return;const v=t.nodeValue;if(!v||!RX.test(v))return;RX.lastIndex=0;
-  const b=el.closest(BLK)||el;let set=done.get(b);if(!set){set=new Set();done.set(b,set)}const bt=b.textContent.toLowerCase();
+  const b=el.closest('.card,.tip,.ir,#toast,#tipbox,.out,.abl>div,.loop>div,.gl>div,.stat>div,.sum>div,footer,blockquote,.hero')||el.closest(BLK)||el;let set=done.get(b);if(!set){set=new Set();done.set(b,set)}const bt=b.textContent.toLowerCase();
   const nv=v.replace(RX,(m,pre,a,off)=>{const full=MAP.get(a);if(set.has(a))return m;set.add(a);
    if(a==='D&D'&&/^ Beyond/.test(v.slice(off+m.length)))return m;
    if(bt.includes(full.toLowerCase())||v.slice(off+m.length).startsWith(' ('))return m;return`${pre}${a} (${full})`});
